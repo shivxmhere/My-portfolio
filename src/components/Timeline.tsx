@@ -19,10 +19,9 @@ const experiences: Experience[] = [
     description: "Supervisor: Dr. Nagendra Kumar, IIT Indore (publishes at AAAI)",
     bullets: [
       "Built a fully automated pipeline to synthesize multimodal hateful content using diffusion-generated backgrounds, indirect LLM prompting for captions, and Python/PIL overlay.",
-      "Curated a novel dataset of 200+ synthetic memes across six Indian-centric hate categories (caste, gender, religion, politics, region, other), with paired neutral samples and auto-annotations.",
+      "Curated a novel dataset of 10k+ synthetic memes across six hate categories (caste, gender, religion, politics, region, other), with paired neutral samples and automated annotations.",
       "Led a vulnerability study testing 12 indirect prompt strategies on 6 major LLMs (GPT‑4o, Gemini, Claude, LLaMA 3, Mistral, Mixtral), measuring bypass rates and exposing safety filter weaknesses.",
-      "Collaborated with a PhD student and final-year BTech to integrate the dataset into a multimodal detection model combining vision-language fusion and adaptive reasoning.",
-      "Outcome: Research paper submitted to a top-tier AI conference; first comprehensive synthetic resource for Indian multimodal hate speech."
+      "Collaborated with a PhD scholar to integrate the dataset into a multimodal hate-detection model; research paper submitted to AAAI (under review)."
     ],
     tags: ["LLM Safety/Red-Teaming", "Dataset Engineering", "Diffusion Models", "LoRA", "LN‑Tuning", "Contrastive Learning", "Ethical AI"],
     icon: "🔬"
@@ -59,7 +58,7 @@ const experiences: Experience[] = [
     role: "B.S. (Bachelor of Science) Computer Science & Data Analytics",
     company: "IIT Patna",
     period: "2025 – 2029",
-    description: "Focus on Data Structures, Algorithms, Machine Learning, and Statistical Analysis. National Hackathon Winner and active participant in technical clubs.",
+    description: "Semester 4 | Current CPI: 9.25 / 10.0. Focus on Data Structures, Algorithms, Machine Learning, and Statistical Analysis. 3x Hackathon Winner across 10+ hackathons and active participant in technical clubs.",
     icon: "🎓"
   }
 ];

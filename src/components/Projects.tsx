@@ -4,31 +4,47 @@ import { Github, ExternalLink } from 'lucide-react';
 
 const projects = [
   {
-    title: "MedLexica",
-    description: "Production-grade clinical AI system utilizing semantic vector search, knowledge graphs, and cross-encoder re-ranking in a hybrid RAG pipeline. Powered by a QLoRA fine-tuned Phi-3 model.",
+    title: "NyayaMitra",
+    badge: "🏆 1st Place — TRAE Re{Vibe} Hackathon",
+    description: "AI Legal Co-Pilot for India's undertrial prisoners. Led a team building a Hindi/Hinglish legal-rights assistant using LLM fine-tuning and a RAG pipeline for accessible justice.",
     category: "AI/ML",
-    tags: ["Phi-3", "RAG", "FastAPI", "Vector Search"],
+    tags: ["LLM Fine-tuning", "RAG", "VectorDB", "FastAPI", "Next.js"],
+    github: "https://github.com/shivxmhere"
+  },
+  {
+    title: "MedLexica",
+    badge: "Top 29 / 1000+ Teams",
+    description: "Production-grade clinical AI system utilizing semantic vector search, knowledge graphs, and cross-encoder re-ranking in a hybrid RAG pipeline. Powered by a QLoRA fine-tuned Phi-3-mini model.",
+    category: "AI/ML",
+    tags: ["Phi-3", "QLoRA", "FAISS", "FastAPI"],
+    github: "https://github.com/shivxmhere"
+  },
+  {
+    title: "AutoResearch Agent",
+    description: "Designed a 5-agent LangGraph pipeline (Searcher, Reader, Analyst, Fact Checker, Reporter) that generates full intelligence reports in ~90 seconds with an adversarial fact-checker.",
+    category: "AI/ML",
+    tags: ["LangGraph", "Multi-Agent", "LLMs", "Python"],
     github: "https://github.com/shivxmhere"
   },
   {
     title: "AGORA",
     description: "Production-grade AI Agent Marketplace where developers publish autonomous agents and users discover, deploy, and chain them into complex pipelines. Unified interface for agentic execution.",
     category: "AI/ML",
-    tags: ["AI Agents", "Marketplace", "Pipelines"],
+    tags: ["AI Agents", "Marketplace", "Docker", "Pipelines"],
     github: "https://github.com/shivxmhere"
   },
   {
     title: "RAGE OS",
-    description: "A comprehensive Student OS integrating tools into one ecosystem.",
+    description: "A comprehensive Student OS integrating productivity, analytics, and academic tools into one cohesive web ecosystem.",
     category: "Web",
-    tags: ["React", "EdTech", "Analytics"],
+    tags: ["Next.js", "TailwindCSS", "EdTech", "Analytics"],
     github: "https://github.com/shivxmhere"
   },
   {
     title: "Automated Content Gen",
-    description: "Automation tools reducing manual effort by 60% for content workflows.",
+    description: "Python-based automation workflows reducing manual effort by 60% for social media and digital content pipelines.",
     category: "Data",
-    tags: ["Python", "Automation"],
+    tags: ["Python", "Automation", "Data Pipelines"],
     github: "https://github.com/shivxmhere"
   }
 ];
@@ -144,12 +160,18 @@ export default function Projects() {
                 transition={{ duration: 0.4 }}
                 className="group flex flex-col bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-8 backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_var(--card-border)] hover:border-[var(--accent-1)]"
               >
-                <div className="flex justify-between items-start mb-6">
+                <div className="flex justify-between items-start mb-4">
                   <div className="text-[var(--accent-1)]"><ExternalLink size={28} /></div>
                   <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-[var(--text-muted)] hover:text-[var(--accent-1)] transition-colors">
                     <Github size={20} />
                   </a>
                 </div>
+
+                {project.badge && (
+                  <span className="inline-block w-fit px-3 py-1 mb-3 rounded-full text-[11px] font-mono bg-[var(--accent-1)]/10 text-[var(--accent-1)] border border-[var(--accent-1)]/25">
+                    {project.badge}
+                  </span>
+                )}
 
                 <h3 className="text-2xl font-bold font-[family-name:--font-display] text-[var(--text-main)] group-hover:text-[var(--accent-1)] transition-colors mb-3">{project.title}</h3>
                 <p className="text-[var(--text-muted)] font-[family-name:--font-sans] flex-grow leading-relaxed mb-8">{project.description}</p>
@@ -158,26 +180,6 @@ export default function Projects() {
                   {project.tags.map(tag => (
                     <span key={tag} className="font-mono text-[12px] text-[var(--accent-2)]">{tag}</span>
                   ))}
-                </div>
-              </motion.div>
-            ))}
-
-            {/* Coming Soon Placeholders */}
-            {(filter === 'All' || filter === 'Web' || filter === 'Data') && [1, 2].map((i) => (
-              <motion.div
-                layout
-                key={`coming-soon-${i}`}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="group flex flex-col border border-dashed border-[var(--card-border)] bg-[rgba(255,255,255,0.01)] rounded-xl p-8 transition-all duration-300 relative overflow-hidden h-full min-h-[300px]"
-              >
-                {/* Shimmer overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[var(--card-bg)] to-transparent -translate-x-[150%] animate-[shimmer_2.5s_infinite_linear]" />
-
-                <div className="flex justify-center items-center h-full">
-                  <span className="font-mono text-[var(--text-muted)] text-sm tracking-widest uppercase animate-pulse">Coming Soon</span>
                 </div>
               </motion.div>
             ))}

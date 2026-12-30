@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, useAnimation, useInView } from 'motion/react';
 import { Github, Linkedin, Code, Brain, Globe, Wrench } from 'lucide-react';
 
-const CountUp = ({ end, duration = 2 }: { end: number, duration?: number }) => {
+const CountUp = ({ end, duration = 2, decimals = 0 }: { end: number, duration?: number, decimals?: number }) => {
   const [count, setCount] = useState(0);
   const ref = React.useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
@@ -13,39 +13,42 @@ const CountUp = ({ end, duration = 2 }: { end: number, duration?: number }) => {
     const animate = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      setCount(Math.floor(progress * end));
+      const current = progress * end;
+      setCount(decimals > 0 ? Number(current.toFixed(decimals)) : Math.floor(current));
       if (progress < 1) requestAnimationFrame(animate);
     };
     requestAnimationFrame(animate);
-  }, [isInView, end, duration]);
+  }, [isInView, end, duration, decimals]);
 
-  return <span ref={ref}>{count}</span>;
+  return <span ref={ref}>{decimals > 0 ? count.toFixed(decimals) : count}</span>;
 }
 
 export default function Resume() {
   const stats = [
-    { label: "Years Coding", value: 2, prefix: "", suffix: "+" },
-    { label: "Projects Built", value: 6, prefix: "", suffix: "+" },
-    { label: "Certifications", value: 8, prefix: "", suffix: "+" },
-    { label: "Hackathon Win", value: 2, prefix: "", suffix: " 🏆" },
+    { label: "Years Coding", value: 3, prefix: "", suffix: "+", decimals: 0 },
+    { label: "Projects Built", value: 10, prefix: "", suffix: "+", decimals: 0 },
+    { label: "Certifications", value: 10, prefix: "", suffix: "+", decimals: 0 },
+    { label: "Hackathon Wins", value: 3, prefix: "", suffix: " 🏆", decimals: 0 },
+    { label: "Hackathons Participated", value: 10, prefix: "", suffix: "+", decimals: 0 },
+    { label: "CPI (Sem 4)", value: 9.25, prefix: "", suffix: "", decimals: 2 },
   ];
 
   const skillCategories = [
     {
       title: "Languages", icon: <Code size={24} />, delay: 0,
-      skills: ["Python", "SQL", "HTML", "CSS"]
+      skills: ["C++", "Python", "SQL", "HTML", "CSS"]
     },
     {
       title: "AI / ML", icon: <Brain size={24} />, delay: 0.2,
-      skills: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "Data Science", "Data Visualization", "LLMs", "Model Training", "Prompt Engineering"]
+      skills: ["LLMs", "RAG", "VectorDB", "LangGraph", "Fine-tuning", "Machine Learning", "Deep Learning", "NLP", "Generative AI", "Data Science", "Prompt Engineering"]
     },
     {
       title: "Web & Backend", icon: <Globe size={24} />, delay: 0.4,
-      skills: ["FastAPI", "PostgreSQL"]
+      skills: ["FastAPI", "Next.js", "TailwindCSS", "Flutter", "Firebase", "PostgreSQL"]
     },
     {
-      title: "Tools", icon: <Wrench size={24} />, delay: 0.6,
-      skills: ["Git", "PuTTY", "Jupyter Notebook", "VS Code", "Figma"]
+      title: "Tools & DevOps", icon: <Wrench size={24} />, delay: 0.6,
+      skills: ["Docker", "Git", "GitHub", "Vercel", "Jupyter Notebook", "VS Code", "Figma"]
     }
   ];
 
@@ -74,20 +77,20 @@ export default function Resume() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
             {/* Left Col: Stats */}
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-5">
               {stats.map((stat, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-8 flex flex-col items-center justify-center backdrop-blur-sm shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:shadow-[0_0_20px_var(--card-border)] transition-all duration-300"
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className="bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-6 flex flex-col items-center justify-center backdrop-blur-sm shadow-[0_4px_30px_rgba(0,0,0,0.1)] hover:border-[var(--accent-1)]/50 hover:shadow-[0_0_20px_var(--card-border)] transition-all duration-300"
                 >
-                  <div className="text-4xl md:text-5xl font-bold text-[var(--accent-1)] font-[family-name:--font-display] mb-2 drop-shadow-[0_0_10px_var(--accent-1)]">
-                    {stat.prefix}<CountUp end={stat.value} />{stat.suffix}
+                  <div className="text-3xl md:text-4xl font-bold text-[var(--accent-1)] font-[family-name:--font-display] mb-2 drop-shadow-[0_0_10px_var(--accent-1)]">
+                    {stat.prefix}<CountUp end={stat.value} decimals={stat.decimals} />{stat.suffix}
                   </div>
-                  <div className="text-sm font-mono text-[var(--text-muted)] text-center">{stat.label}</div>
+                  <div className="text-xs md:text-sm font-mono text-[var(--text-muted)] text-center">{stat.label}</div>
                 </motion.div>
               ))}
             </div>
@@ -101,7 +104,7 @@ export default function Resume() {
               className="flex flex-col justify-center"
             >
               <p className="text-lg md:text-[18px] leading-relaxed text-[var(--text-muted)] font-[family-name:--font-sans] mb-8">
-                "I'm a CS & Data Analytics student (B.S.) at IIT Patna who builds at the intersection of AI and real-world impact. Currently a Research Intern at IIT Indore working on LLMs and Generative AI, and a Microsoft Learn Student Ambassador. From agricultural AI platforms to generative models, I turn data into decisions and ideas into scalable products. I'm actively exploring ML, NLP, LLMs, and full-stack development — always looking to build technology that solves real problems."
+                "I'm a 4th Semester B.S. Computer Science & Data Analytics student at IIT Patna (CPI: 9.25) building at the intersection of AI and real-world impact. Previously a Research Intern at IIT Indore working on multimodal AI safety & dataset engineering (AAAI submission), and a Microsoft Learn Student Ambassador. With 3+ years of coding, 10+ projects, and 3 hackathon wins across 10+ hackathons, I specialize in LLM systems, RAG pipelines, VectorDBs, and full-stack engineering."
               </p>
 
               <div className="flex gap-6">

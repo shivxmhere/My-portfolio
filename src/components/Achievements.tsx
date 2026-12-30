@@ -49,7 +49,23 @@ const certifications = [
     issuer: "TRAE Re{Vibe} Hackathon",
     icon: <Trophy className="text-[var(--accent-1)]" size={32} />,
     date: "May 2026",
-    detail: "Secured 1st place in the national hackathon.",
+    detail: "Secured 1st place building NyayaMitra, an AI legal-rights co-pilot for undertrial prisoners.",
+    isPremium: false
+  },
+  {
+    title: "3rd Place (National)",
+    issuer: "INNOVATHON 1.0",
+    icon: <Trophy className="text-[var(--accent-1)]" size={32} />,
+    date: "2026",
+    detail: "Secured 3rd place nationally for Krishi-Net, an AI-powered agricultural intelligence platform.",
+    isPremium: false
+  },
+  {
+    title: "Phase 3 Finalist (1600+ Devs)",
+    issuer: "National Cloud Innovation Challenge",
+    icon: <Award className="text-[var(--accent-1)]" size={32} />,
+    date: "2026",
+    detail: "Top finalist at 3SVK Hyderabad among 1,600+ developers nationwide.",
     isPremium: false
   }
 ];

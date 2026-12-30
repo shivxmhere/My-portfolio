@@ -33,12 +33,12 @@ export default function Hero() {
   const roles = [
     "Research Intern @ IIT Indore",
     "MLSA @ Microsoft",
-    "CS & Data Analytics @ IIT Patna",
-    "National Hackathon Winner",
-    "Python · Generative AI · System Design"
+    "CS & Data Analytics @ IIT Patna (CPI 9.25)",
+    "3x Hackathon Winner (10+ Hackathons)",
+    "Python · C++ · LLMs · Docker · VectorDB"
   ];
 
-  const floatingTags = ["Python", "React", "ML", "FastAPI", "SQL", "AWS", "NLP", "Next.js"];
+  const floatingTags = ["Python", "Docker", "TailwindCSS", "VectorDB", "FastAPI", "Next.js", "LLMs", "LangGraph"];
 
   // Magnetic button component
   const MagneticButton = ({ children, className, href, outlined = false }: any) => {
