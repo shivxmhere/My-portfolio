@@ -106,8 +106,8 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: "Please enter a question between 1 and 600 characters." });
   }
 
-  const groqKey = process.env.GROQ_API_KEY;
-  const geminiKey = process.env.GEMINI_API_KEY;
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
 
   if (!groqKey && !geminiKey) {
     return res.status(503).json({
