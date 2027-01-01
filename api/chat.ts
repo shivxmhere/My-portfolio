@@ -10,7 +10,7 @@ IDENTITY:
 - Name: Shivam Singh
 - Education: B.S. in Computer Science & Data Analytics, IIT Patna (2025–2029), Semester 4, CPI: 9.25 / 10.0.
 - Links: GitHub (https://github.com/shivxmhere), LinkedIn (https://www.linkedin.com/in/shivam-singh-iit-patna/), Website (https://shivamsingh-iitpatna.vercel.app/).
-- Contact: shivamhere6257@gmail.com (also shivuladuushivam@gmail.com on resume).
+- Contact: shivamsinghhere@outlook.com (also shivuladuushivam@gmail.com on resume).
 
 EXPERIENCE & RESEARCH:
 - IIT Indore Research Intern (Dr. Nagendra Kumar): Multimodal Content Safety & AI-Assisted Generation. Built an automated pipeline to synthesize 10k+ multimodal hateful memes with paired neutral samples; led a vulnerability study of 12 indirect prompt strategies across 6 LLMs (GPT-4o, Gemini, Claude, LLaMA 3, Mistral, Mixtral); collaborated on a multimodal hate-detection model with a paper submitted to AAAI (under review, not yet accepted). Note: end-date discrepancy flagged for confirmation.
@@ -113,7 +113,7 @@ export default async function handler(req: any, res: any) {
     return res.status(503).json({
       configured: false,
       reply:
-        "The live AI assistant is not configured with a server API key yet. You can explore #projects, #research, #journey, download the Resume, or reach out at shivamhere6257@gmail.com.",
+        "The live AI assistant is not configured with a server API key yet. You can explore #projects, #research, #journey, download the Resume, or reach out at shivamsinghhere@outlook.com.",
     });
   }
 
@@ -142,6 +142,6 @@ export default async function handler(req: any, res: any) {
 
   return res.status(502).json({
     configured: true,
-    error: "AI providers are temporarily unavailable. Please browse #projects or contact shivamhere6257@gmail.com.",
+    error: "AI providers are temporarily unavailable. Please browse #projects or contact shivamsinghhere@outlook.com.",
   });
 }

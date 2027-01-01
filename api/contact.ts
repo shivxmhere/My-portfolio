@@ -12,7 +12,7 @@ export default async function handler(req: any, res: any) {
   }
 
   const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "shivamhere6257@gmail.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL || "shivamsinghhere@outlook.com";
 
   if (!resendKey) {
     return res.status(200).json({

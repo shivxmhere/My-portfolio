@@ -7,6 +7,7 @@ interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   onOpenAssistant: () => void;
+  onReplayIntro?: () => void;
 }
 
 interface CommandItem {
@@ -17,7 +18,7 @@ interface CommandItem {
   action: () => void;
 }
 
-export default function CommandPalette({ open, onClose, onOpenAssistant }: CommandPaletteProps) {
+export default function CommandPalette({ open, onClose, onOpenAssistant, onReplayIntro }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -66,6 +67,20 @@ export default function CommandPalette({ open, onClose, onOpenAssistant }: Comma
           onClose();
         },
       },
+      ...(onReplayIntro
+        ? [
+            {
+              id: 'act-replay',
+              label: 'Replay Cinematic Intro',
+              group: 'Actions',
+              keywords: 'intro animation replay',
+              action: () => {
+                onClose();
+                onReplayIntro();
+              },
+            },
+          ]
+        : []),
       { id: 'theme-dark', label: 'Theme: Dark Intelligence', group: 'Themes', keywords: 'dark mode', action: () => setTheme('dark') },
       { id: 'theme-light', label: 'Theme: Editorial Light', group: 'Themes', keywords: 'light mode', action: () => setTheme('light') },
       { id: 'theme-hacker', label: 'Theme: Cyber Terminal', group: 'Themes', keywords: 'hacker green', action: () => setTheme('hacker') },
@@ -93,7 +108,7 @@ export default function CommandPalette({ open, onClose, onOpenAssistant }: Comma
     );
 
     return [...actionItems, ...navItems, ...projectItems, ...skillItems];
-  }, [onClose, onOpenAssistant]);
+  }, [onClose, onOpenAssistant, onReplayIntro]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

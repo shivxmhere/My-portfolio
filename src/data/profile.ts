@@ -57,7 +57,7 @@ export const PROFILE: ProfileData = {
     github: "https://github.com/shivxmhere",
     githubHandle: "shivxmhere",
     linkedin: "https://www.linkedin.com/in/shivam-singh-iit-patna/",
-    emailPrimary: "shivamhere6257@gmail.com",
+    emailPrimary: "shivamsinghhere@outlook.com",
     emailResume: "shivuladuushivam@gmail.com",
   },
   stats: [

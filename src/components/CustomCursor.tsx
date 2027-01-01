@@ -10,6 +10,9 @@ export default function CustomCursor() {
   const cursorY = useSpring(0, { damping: 25, stiffness: 200, mass: 0.5 });
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
     const mouseMove = (e: MouseEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
       cursorX.set(e.clientX - 100); // 100 is half of width of glow (200px)

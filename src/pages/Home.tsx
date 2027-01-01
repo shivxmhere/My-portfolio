@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import Layout from '../components/Layout';
 import Header from '../components/Header';
 import CinematicIntro from '../components/CinematicIntro';
@@ -19,8 +19,24 @@ const Playground = lazy(() => import('../components/Playground'));
 
 export default function Home() {
   const [introDone, setIntroDone] = useState(false);
+  const [replayCount, setReplayCount] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroDone(true);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    try {
+      sessionStorage.removeItem('ss_intro_seen');
+    } catch {
+      // Ignore storage restrictions
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    setIntroDone(false);
+    setReplayCount((c) => c + 1);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -35,7 +51,12 @@ export default function Home() {
 
   return (
     <Layout>
-      {!introDone && <CinematicIntro onComplete={() => setIntroDone(true)} />}
+      {!introDone && (
+        <CinematicIntro
+          forceReplay={replayCount > 0}
+          onComplete={handleIntroComplete}
+        />
+      )}
       <Header onOpenCommandPalette={() => setPaletteOpen(true)} />
       <Hero />
       <Resume />
@@ -49,13 +70,14 @@ export default function Home() {
       </Suspense>
       <BeyondTheCode />
       <Contact />
-      <Footer />
+      <Footer onReplayIntro={handleReplayIntro} />
 
       <Suspense fallback={null}>
         <CommandPalette
           open={paletteOpen}
           onClose={() => setPaletteOpen(false)}
           onOpenAssistant={() => setAssistantOpen(true)}
+          onReplayIntro={handleReplayIntro}
         />
         <PortfolioAssistant open={assistantOpen} onToggle={setAssistantOpen} />
       </Suspense>
