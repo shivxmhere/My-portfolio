@@ -45,10 +45,10 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
     setScene(1);
     setVisible(true);
 
-    const t2 = window.setTimeout(() => setScene(2), 1200); // Identity formation
-    const t3 = window.setTimeout(() => setScene(3), 3000); // Personal reveal
-    const t4 = window.setTimeout(() => setScene(4), 5000); // Professional identity
-    const t5 = window.setTimeout(() => setScene(5), 6800); // Cinematic transition
+    const t2 = window.setTimeout(() => setScene(2), 1200);
+    const t3 = window.setTimeout(() => setScene(3), 3000);
+    const t4 = window.setTimeout(() => setScene(4), 5000);
+    const t5 = window.setTimeout(() => setScene(5), 6800);
     const tDone = window.setTimeout(() => finishIntro(), 8400);
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -76,44 +76,44 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
           initial={{ opacity: 1 }}
           animate={{
             opacity: scene === 5 ? 0 : 1,
-            scale: scene === 5 ? 1.04 : 1,
+            scale: scene === 5 ? 1.03 : 1,
           }}
           exit={{ opacity: 0 }}
           transition={{ duration: scene === 5 ? 1.1 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[1000] bg-[#03070f] text-[#f0f6ff] flex flex-col items-center justify-center px-6 overflow-hidden select-none"
+          className="fixed inset-0 z-[1000] bg-[var(--bg-primary)] text-[var(--text-main)] flex flex-col items-center justify-center px-6 overflow-hidden select-none"
         >
           {/* Scene 1: Digital Coordinate Grid & Atmospheric Glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 opacity-[0.12] pointer-events-none"
+            className="absolute inset-0 opacity-[0.07] pointer-events-none"
             style={{
               backgroundImage:
-                "linear-gradient(to right, rgba(0,212,255,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,212,255,0.14) 1px, transparent 1px)",
+                "linear-gradient(to right, var(--accent-1) 1px, transparent 1px), linear-gradient(to bottom, var(--accent-1) 1px, transparent 1px)",
               backgroundSize: "56px 56px",
             }}
           />
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: scene >= 1 ? 0.22 : 0, scale: scene >= 3 ? 1.15 : 0.9 }}
+            animate={{ opacity: scene >= 1 ? 0.14 : 0, scale: scene >= 3 ? 1.15 : 0.9 }}
             transition={{ duration: 1.6, ease: "easeOut" }}
-            className="absolute w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,rgba(0,212,255,0.35)_0%,rgba(124,58,237,0.12)_42%,transparent_72%)] blur-2xl pointer-events-none"
+            className="absolute w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,var(--accent-1)_0%,transparent_70%)] blur-3xl pointer-events-none"
           />
 
           {/* Horizontal Light Streak */}
           <motion.div
             aria-hidden="true"
             initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: scene >= 1 ? 1 : 0, opacity: scene >= 2 ? 0.35 : 0.7 }}
+            animate={{ scaleX: scene >= 1 ? 1 : 0, opacity: scene >= 2 ? 0.25 : 0.55 }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#00d4ff] to-transparent pointer-events-none"
+            className="absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--accent-1)] to-transparent pointer-events-none"
           />
 
           {/* Skip Control */}
           <button
             type="button"
             onClick={finishIntro}
-            className="absolute top-5 right-5 sm:top-7 sm:right-7 z-30 px-4 py-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-md text-xs font-mono tracking-widest text-slate-300 hover:text-[#00d4ff] hover:border-[#00d4ff]/60 transition-colors"
+            className="absolute top-5 right-5 sm:top-7 sm:right-7 z-30 px-4 py-2 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md text-xs font-mono tracking-widest text-[var(--text-muted)] hover:text-[var(--accent-1)] hover:border-[var(--accent-1)] transition-colors"
           >
             Skip Intro →
           </button>
@@ -127,7 +127,7 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden mb-5"
             >
-              <span className="inline-block font-mono text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#00d4ff]">
+              <span className="inline-block font-mono text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[var(--accent-1)] font-medium">
                 The Maker · Digital Introduction
               </span>
             </motion.div>
@@ -143,7 +143,7 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative mb-6"
             >
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-[2px] bg-gradient-to-br from-[#00d4ff] via-[#7c3aed] to-[#00d4ff] shadow-[0_0_40px_rgba(0,212,255,0.28)]">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-[2px] bg-gradient-to-br from-[var(--accent-1)] to-[var(--accent-2)] shadow-xl">
                 <img
                   src={PROFILE.photo.primary}
                   alt={PROFILE.name}
@@ -158,7 +158,7 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
                 initial={{ y: "100%", opacity: 0 }}
                 animate={scene >= 2 ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl sm:text-6xl md:text-7xl font-bold font-[family-name:--font-display] tracking-tight text-white"
+                className="text-4xl sm:text-6xl md:text-7xl font-bold font-[family-name:--font-display] tracking-tight text-[var(--text-main)]"
               >
                 SHIVAM SINGH
               </motion.h1>
@@ -172,11 +172,11 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
                   initial={{ opacity: 0, y: 10 }}
                   animate={scene >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                   transition={{ duration: 0.45, delay: scene >= 4 ? idx * 0.14 : 0 }}
-                  className="font-mono text-xs sm:text-sm text-slate-300 flex items-center gap-3"
+                  className="font-mono text-xs sm:text-sm text-[var(--text-muted)] flex items-center gap-3"
                 >
                   <span>{pillar}</span>
                   {idx < IDENTITY_PILLARS.length - 1 && (
-                    <span className="text-[#00d4ff]/60" aria-hidden="true">·</span>
+                    <span className="text-[var(--accent-1)]" aria-hidden="true">·</span>
                   )}
                 </motion.span>
               ))}
@@ -189,7 +189,7 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
               <span
                 key={s}
                 className={`h-1 rounded-full transition-all duration-500 ${
-                  scene >= s ? "w-7 bg-[#00d4ff]" : "w-2 bg-white/20"
+                  scene >= s ? "w-7 bg-[var(--accent-1)]" : "w-2 bg-[var(--card-border)]"
                 }`}
               />
             ))}
