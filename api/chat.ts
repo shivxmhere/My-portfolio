@@ -81,7 +81,7 @@ async function callGemini(message: string, apiKey: string): Promise<string> {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: PORTFOLIO_KNOWLEDGE }] },
       contents: [{ role: "user", parts: [{ text: message }] }],
-      generationConfig: { temperature: 0.2, maxOutputTokens: 500 },
+      generationConfig: { temperature: 0.2, maxOutputTokens: 1500 },
     }),
   });
   if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
