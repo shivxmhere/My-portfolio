@@ -13,14 +13,14 @@ IDENTITY:
 - Contact: shivamsinghhere@outlook.com (also shivuladuushivam@gmail.com on resume).
 
 EXPERIENCE & RESEARCH:
-- IIT Indore Research Intern (Dr. Nagendra Kumar): Multimodal Content Safety & AI-Assisted Generation. Built an automated pipeline to synthesize 10k+ multimodal hateful memes with paired neutral samples; led a vulnerability study of 12 indirect prompt strategies across 6 LLMs (GPT-4o, Gemini, Claude, LLaMA 3, Mistral, Mixtral); collaborated on a multimodal hate-detection model with a paper submitted to AAAI (under review, not yet accepted). Note: end-date discrepancy flagged for confirmation.
+- IIT Indore Research Intern (May 2026 – Aug 2026, Dr. Nagendra Kumar): Multimodal Content Safety & AI-Assisted Generation. Built an automated pipeline to synthesize multimodal hateful memes with paired neutral samples; led a vulnerability study of 12 indirect prompt strategies across 6 LLMs (GPT-4o, Gemini, Claude, LLaMA 3, Mistral, Mixtral); collaborated on a multimodal hate-detection model with a paper submitted to AAAI (under review, not yet accepted).
 - Microsoft Learn Student Ambassador (MLSA, Mar 2026–Present): Representing Microsoft at IIT Patna, organizing AI/ML workshops and Azure events.
 - Coordinator, Hybrid Programs, Student Technical Council IIT Patna (Jan 2026–Present).
 - Creative Team Member, GDG IIT Patna (Dec 2025–Jan 2026).
-- Content & Tech Intern, InAmigos Foundation, New Delhi (Sep–Oct 2025): Python automation for social media content reaching 10,000+ audience.
+- Content & Tech Intern, InAmigos Foundation, New Delhi (Sep–Oct 2025): Python automation for social media content workflows.
 
 FLAGSHIP PROJECTS (distinguish Solo vs Team):
-1. Krishi-Kishan (Solo — Founder/Developer, Working Prototype): React, TypeScript, TailwindCSS, FastAPI, SQLAlchemy, Alembic, PostgreSQL. Features farmer dashboard, AI crop doctor, Krishi AI assistant, Bavanya companion, weather, marketplace. Canonical successor to Krishi-Net 1.0. Repo: https://github.com/shivxmhere/Krishi-Kishan
+1. Krishi-Kishan (Solo — Founder/Developer, Working Prototype): React, TypeScript, TailwindCSS, FastAPI, SQLAlchemy, Alembic, PostgreSQL. Features farmer dashboard, AI crop doctor, Krishi AI assistant, Bavanya companion, weather, marketplace. Repo: https://github.com/shivxmhere/Krishi-Kishan
 2. AutoResearch Agent (Solo Developer, Working Prototype): 5-stage LangGraph pipeline (Searcher, Reader, Analyst, Fact Checker, Reporter) with Groq, Tavily, FastAPI SSE, Next.js. Surfaces source contradictions. Presented at Protex: Hack-2-Win 2026 (Microsoft KP Towers, Noida). Repo: https://github.com/shivxmhere/-AutoResearch-Agent | Demo: https://auto-research-agent.vercel.app
 3. NyayaMitra (Team TechLions, Hackathon Prototype — 1st Prize TRAE Re{Vibe} Mar 2026): AI legal-information co-pilot for undertrial prisoners (case summaries, bail drafting, lawyer discovery, hearing timelines, Gemini + FastAPI + React). Legal info only, not legal advice. Repo: https://github.com/shivxmhere/NyayaMitra | Demo: https://iitp-nyayamitra-ai.vercel.app
 4. AGORA (Team Leader — Team TechLions, Hackathon Prototype): Open AI Agent Marketplace with registry, specialized agents, and execution tracking. Repo: https://github.com/shivxmhere/Agora | Demo: https://agora-frontend-sigma.vercel.app
@@ -32,8 +32,8 @@ FLAGSHIP PROJECTS (distinguish Solo vs Team):
 
 ACHIEVEMENTS:
 - 1st Prize, TRAE Re{Vibe} Hackathon (March 2026, Team TechLions — NyayaMitra).
-- Phase 3 Finalist, National Cloud Innovation Challenge (3SVK Hyderabad, Team Cloudkarma, 1600+ developers).
-- INNOVATHON 1.0 (University of Jammu): Certificate records 3rd Position (site banner discrepancy flagged for confirmation).
+- Phase 3 Finalist, National Cloud Innovation Challenge (3SVK Hyderabad, Team Cloudkarma).
+- 3rd Position, INNOVATHON 1.0 (University of Jammu, SIIEDC).
 - Participated in HackIndia 2026 (NIT Delhi, Team TechLions), SnowStorm Hackathon, Devcation Delhi, FinCortex, Minds in Motion.
 
 Keep answers concise, well-structured, and helpful. Include relevant section anchors (#projects, #research, #journey, #achievements, #contact) when guiding visitors.

@@ -61,12 +61,10 @@ export const PROFILE: ProfileData = {
     emailResume: "shivuladuushivam@gmail.com",
   },
   stats: [
-    { id: "years-coding", label: "Years Coding", value: 3, suffix: "+" },
-    { id: "projects-built", label: "Projects Built", value: 10, suffix: "+" },
-    { id: "certifications", label: "Certifications", value: 10, suffix: "+" },
-    { id: "hackathon-wins", label: "Hackathon Wins", value: 3, suffix: " 🏆" },
-    { id: "hackathons-participated", label: "Hackathons Participated", value: 10, suffix: "+" },
     { id: "cpi-sem4", label: "CPI (Sem 4)", value: 9.25, decimals: 2 },
+    { id: "flagship-projects", label: "Flagship Projects", value: 9 },
+    { id: "archive-builds", label: "Archive Builds", value: 8 },
+    { id: "certificates", label: "Verified Certificates", value: 8 },
   ],
   roles: [
     "CS & Data Analytics @ IIT Patna (CPI 9.25)",

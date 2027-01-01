@@ -76,14 +76,14 @@ export const FLAGSHIP_PROJECTS: ProjectRecord[] = [
     ],
     challenges: [
       "Designing a unified, accessible UX for diverse agricultural workflows while keeping API contracts clean",
-      "Evolving the earlier Krishi-Net prototype into a full-stack database-backed architecture",
+      "Architecting a full-stack database-backed system for multi-domain farmer workflows",
     ],
     outcomes: [
       "Consolidated agricultural intelligence, marketplace, and companion workflows into a single repository",
     ],
-    milestone: "Evolved successor to Krishi-Net 1.0 (INNOVATHON 1.0 National Hackathon)",
+    milestone: "Canonical AgriTech Flagship — Krishi-Kishan",
     limitations: [
-      "Production deployment URL not yet linked in the Krishi-Kishan repository; earlier Krishi-Net 1.0 demo was hosted separately",
+      "Production deployment URL not yet linked in the Krishi-Kishan repository",
     ],
   },
   {

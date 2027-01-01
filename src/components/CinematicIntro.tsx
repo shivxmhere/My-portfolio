@@ -7,15 +7,14 @@ interface CinematicIntroProps {
   forceReplay?: boolean;
 }
 
-const IDENTITY_PILLARS = [
-  "IIT Patna",
-  "Computer Science & Data Analytics",
-  "AI Systems",
-  "Research & Engineering",
+const CALIBRATION_PILLARS = [
+  "IIT Patna · CS & Data Analytics",
+  "AI Systems & Safety Research",
+  "Full-Stack Engineering",
 ];
 
 export default function CinematicIntro({ onComplete, forceReplay = false }: CinematicIntroProps) {
-  const [scene, setScene] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [act, setAct] = useState<1 | 2 | 3 | 4>(1);
   const [visible, setVisible] = useState(false);
 
   const finishIntro = useCallback(() => {
@@ -42,14 +41,13 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
       return;
     }
 
-    setScene(1);
+    setAct(1);
     setVisible(true);
 
-    const t2 = window.setTimeout(() => setScene(2), 1200);
-    const t3 = window.setTimeout(() => setScene(3), 3000);
-    const t4 = window.setTimeout(() => setScene(4), 5000);
-    const t5 = window.setTimeout(() => setScene(5), 6800);
-    const tDone = window.setTimeout(() => finishIntro(), 8400);
+    const t2 = window.setTimeout(() => setAct(2), 1400); // Editorial split + diagonal shutter
+    const t3 = window.setTimeout(() => setAct(3), 3400); // Camera pull-back + calibration
+    const t4 = window.setTimeout(() => setAct(4), 5800); // Spatial handoff into Hero
+    const tDone = window.setTimeout(() => finishIntro(), 7800);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") finishIntro();
@@ -60,7 +58,6 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
       clearTimeout(t2);
       clearTimeout(t3);
       clearTimeout(t4);
-      clearTimeout(t5);
       clearTimeout(tDone);
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -74,122 +71,159 @@ export default function CinematicIntro({ onComplete, forceReplay = false }: Cine
           aria-modal="true"
           aria-label="Cinematic Portfolio Introduction"
           initial={{ opacity: 1 }}
-          animate={{
-            opacity: scene === 5 ? 0 : 1,
-            scale: scene === 5 ? 1.03 : 1,
-          }}
+          animate={{ opacity: act === 4 ? 0 : 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: scene === 5 ? 1.1 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[1000] bg-[var(--bg-primary)] text-[var(--text-main)] flex flex-col items-center justify-center px-6 overflow-hidden select-none"
+          transition={{ duration: act === 4 ? 1.6 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[1000] text-[var(--text-main)] flex flex-col justify-center overflow-hidden select-none"
         >
-          {/* Scene 1: Digital Coordinate Grid & Atmospheric Glow */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 opacity-[0.07] pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, var(--accent-1) 1px, transparent 1px), linear-gradient(to bottom, var(--accent-1) 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-            }}
-          />
+          {/* Backdrop layer that dissolves first during Act 4 handoff so Hero emerges underneath */}
           <motion.div
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.7 }}
-            animate={{ opacity: scene >= 1 ? 0.14 : 0, scale: scene >= 3 ? 1.15 : 0.9 }}
-            transition={{ duration: 1.6, ease: "easeOut" }}
-            className="absolute w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,var(--accent-1)_0%,transparent_70%)] blur-3xl pointer-events-none"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: act === 4 ? 0 : 0.96 }}
+            transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 bg-[var(--bg-primary)]"
           />
 
-          {/* Horizontal Light Streak */}
+          {/* Matching Hero Radial Light Origin (70% 35%) */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: act >= 1 ? 0.14 : 0, scale: act >= 3 ? 1 : 0.9 }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+            className="absolute inset-0 bg-[radial-gradient(circle_at_70%_35%,var(--accent-1)_0%,transparent_52%)] pointer-events-none"
+          />
+
+          {/* Act I: Horizon Line */}
           <motion.div
             aria-hidden="true"
             initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: scene >= 1 ? 1 : 0, opacity: scene >= 2 ? 0.25 : 0.55 }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--accent-1)] to-transparent pointer-events-none"
+            animate={{
+              scaleX: act >= 1 ? 1 : 0,
+              opacity: act >= 2 ? 0.18 : 0.65,
+            }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute top-1/2 left-0 right-0 h-[1px] origin-left bg-gradient-to-r from-[var(--accent-1)] via-[var(--accent-2)] to-transparent pointer-events-none"
           />
 
-          {/* Skip Control */}
-          <button
-            type="button"
-            onClick={finishIntro}
-            className="absolute top-5 right-5 sm:top-7 sm:right-7 z-30 px-4 py-2 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md text-xs font-mono tracking-widest text-[var(--text-muted)] hover:text-[var(--accent-1)] hover:border-[var(--accent-1)] transition-colors"
-          >
-            Skip Intro →
-          </button>
-
-          {/* Center Stage */}
-          <div className="relative z-10 flex flex-col items-center text-center max-w-3xl">
-            {/* Scene 2: Kinetic Monogram & Masked Title */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: scene >= 2 ? 1 : 0, y: scene >= 2 ? 0 : 12 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden mb-5"
+          {/* Top Editorial Bar: Index & Skip Control */}
+          <div className="absolute top-5 left-6 right-6 md:left-12 md:right-12 z-30 flex items-center justify-between">
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              className="font-mono text-[11px] tracking-[0.25em] uppercase text-[var(--text-muted)]"
             >
-              <span className="inline-block font-mono text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[var(--accent-1)] font-medium">
-                The Maker · Digital Introduction
-              </span>
-            </motion.div>
+              00 // {PROFILE.name}
+            </motion.span>
 
-            {/* Scene 3: Iris Light-Mask Reveal of Authentic Photograph */}
-            <motion.div
-              initial={{ clipPath: "circle(0% at 50% 50%)", opacity: 0, scale: 0.92 }}
-              animate={
-                scene >= 3
-                  ? { clipPath: "circle(75% at 50% 50%)", opacity: 1, scale: 1 }
-                  : { clipPath: "circle(0% at 50% 50%)", opacity: 0, scale: 0.92 }
-              }
-              transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mb-6"
+            <button
+              type="button"
+              onClick={finishIntro}
+              className="px-4 py-1.5 rounded-full border border-[var(--card-border)] bg-[var(--card-bg)] backdrop-blur-md text-xs font-mono tracking-widest text-[var(--text-muted)] hover:text-[var(--accent-1)] hover:border-[var(--accent-1)] transition-colors"
             >
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full p-[2px] bg-gradient-to-br from-[var(--accent-1)] to-[var(--accent-2)] shadow-xl">
-                <img
-                  src={PROFILE.photo.primary}
-                  alt={PROFILE.name}
-                  className="w-full h-full rounded-full object-cover object-top"
-                />
-              </div>
-            </motion.div>
-
-            {/* Full Name Masked Kinetic Reveal */}
-            <div className="overflow-hidden mb-5">
-              <motion.h1
-                initial={{ y: "100%", opacity: 0 }}
-                animate={scene >= 2 ? { y: "0%", opacity: 1 } : { y: "100%", opacity: 0 }}
-                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                className="text-4xl sm:text-6xl md:text-7xl font-bold font-[family-name:--font-display] tracking-tight text-[var(--text-main)]"
-              >
-                SHIVAM SINGH
-              </motion.h1>
-            </div>
-
-            {/* Scene 4: Staggered Professional Identity */}
-            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 min-h-[2.5rem]">
-              {IDENTITY_PILLARS.map((pillar, idx) => (
-                <motion.span
-                  key={pillar}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={scene >= 4 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                  transition={{ duration: 0.45, delay: scene >= 4 ? idx * 0.14 : 0 }}
-                  className="font-mono text-xs sm:text-sm text-[var(--text-muted)] flex items-center gap-3"
-                >
-                  <span>{pillar}</span>
-                  {idx < IDENTITY_PILLARS.length - 1 && (
-                    <span className="text-[var(--accent-1)]" aria-hidden="true">·</span>
-                  )}
-                </motion.span>
-              ))}
-            </div>
+              Skip Intro →
+            </button>
           </div>
 
-          {/* Subtle Scene Progress Indicator */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2">
-            {[1, 2, 3, 4, 5].map((s) => (
+          {/* Spatial Stage: Mirrors Hero's exact 12-column grid for seamless handoff */}
+          <motion.div
+            initial={{ scale: 1.04 }}
+            animate={{ scale: act >= 3 ? 1 : 1.03 }}
+            transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-12 lg:px-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"
+          >
+            {/* Left Column: Kinetic Split Typography */}
+            <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: act >= 2 ? 1 : 0, y: act >= 2 ? 0 : 8 }}
+                transition={{ duration: 0.6 }}
+                className="font-mono text-xs tracking-[0.24em] uppercase text-[var(--accent-1)] mb-4"
+              >
+                The Maker · Digital Introduction
+              </motion.div>
+
+              <div className="overflow-hidden mb-1">
+                <motion.div
+                  initial={{ x: "-12%", opacity: 0 }}
+                  animate={act >= 2 ? { x: "0%", opacity: 1 } : { x: "-12%", opacity: 0 }}
+                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-5xl sm:text-6xl md:text-7xl xl:text-[82px] font-bold font-[family-name:--font-display] leading-[1.0] tracking-tighter text-[var(--text-main)]"
+                >
+                  SHIVAM
+                </motion.div>
+              </div>
+
+              <div className="overflow-hidden mb-6">
+                <motion.div
+                  initial={{ x: "12%", opacity: 0 }}
+                  animate={act >= 2 ? { x: "0%", opacity: 1 } : { x: "12%", opacity: 0 }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="text-5xl sm:text-6xl md:text-7xl xl:text-[82px] font-bold font-[family-name:--font-display] leading-[1.0] tracking-tighter text-transparent bg-clip-text bg-[linear-gradient(135deg,var(--accent-1),var(--accent-2))]"
+                >
+                  SINGH
+                </motion.div>
+              </div>
+
+              {/* Act III: Staggered Calibration Pillars */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 min-h-[2rem]">
+                {CALIBRATION_PILLARS.map((item, idx) => (
+                  <motion.span
+                    key={item}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={act >= 3 ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                    transition={{ duration: 0.45, delay: act >= 3 ? idx * 0.16 : 0 }}
+                    className="font-mono text-xs sm:text-sm text-[var(--text-muted)] flex items-center gap-3"
+                  >
+                    <span>{item}</span>
+                    {idx < CALIBRATION_PILLARS.length - 1 && (
+                      <span className="text-[var(--accent-1)]" aria-hidden="true">·</span>
+                    )}
+                  </motion.span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Diagonal Shutter Aperture Reveal matching Hero's rounded-3xl frame */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2">
+              <motion.div
+                initial={{
+                  clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
+                  opacity: 0,
+                }}
+                animate={
+                  act >= 2
+                    ? {
+                        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)",
+                        opacity: 1,
+                      }
+                    : {
+                        clipPath: "polygon(0 0, 0 0, 0 100%, 0 100%)",
+                        opacity: 0,
+                      }
+                }
+                transition={{ duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-3xl p-[2px] bg-gradient-to-br from-[var(--accent-1)]/70 via-[var(--card-border)] to-[var(--accent-2)]/70 shadow-2xl"
+              >
+                <div className="w-full h-full rounded-[22px] overflow-hidden bg-[var(--bg-secondary)]">
+                  <img
+                    src={PROFILE.photo.primary}
+                    alt={PROFILE.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Act Progress Indicator */}
+          <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
+            {[1, 2, 3, 4].map((step) => (
               <span
-                key={s}
+                key={step}
                 className={`h-1 rounded-full transition-all duration-500 ${
-                  scene >= s ? "w-7 bg-[var(--accent-1)]" : "w-2 bg-[var(--card-border)]"
+                  act >= step ? "w-7 bg-[var(--accent-1)]" : "w-2 bg-[var(--card-border)]"
                 }`}
               />
             ))}
