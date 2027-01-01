@@ -47,8 +47,8 @@ export const PROFILE: ProfileData = {
   graduationYear: "2025 – 2029",
   location: "New Delhi / Patna, India",
   photo: {
-    primary: "/profile-shivam.jpeg",
-    sticker: "/profile-sticker.png",
+    primary: "/profile-shivam-new.jpg",
+    sticker: "/profile-shivam-new.jpg",
     og: "/profile-og.jpg",
   },
   resumePath: "/Shivam_Singh_Resume.pdf",

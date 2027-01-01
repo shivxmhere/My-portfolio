@@ -1,0 +1,128 @@
+.ci-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  isolation: isolate;
+  user-select: none;
+}
+
+.ci-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ci-paper-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text-main) 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 36px 36px;
+  opacity: 0.45;
+  mask-image: radial-gradient(circle at 50% 45%, #000 15%, transparent 78%);
+}
+
+.ci-horizon-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: -14vh;
+  transform: translateX(-50%);
+  width: min(140vw, 1500px);
+  height: 36vh;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ci-orbit-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(190px, 24vw, 270px);
+  height: clamp(190px, 24vw, 270px);
+}
+
+.ci-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ci-orbit-ring--primary {
+  inset: -18px;
+  border: 1px solid color-mix(in srgb, var(--accent-1) 45%, transparent);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent-1) 14%, transparent);
+}
+
+.ci-orbit-ring--tilted {
+  inset: -44px;
+  border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);
+  transform: perspective(650px) rotateX(68deg) rotateZ(-14deg);
+}
+
+.ci-expertise-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 720px;
+}
+
+.ci-expertise-pill {
+  padding: 7px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+@media (max-width: 640px) {
+  .ci-orbit-stage {
+    width: 172px;
+    height: 172px;
+  }
+
+  .ci-orbit-ring--tilted {
+    inset: -28px;
+  }
+
+  .ci-expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .ci-expertise-pill {
+    font-size: 10px;
+    padding: 7px 8px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-root,
+  .ci-root * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

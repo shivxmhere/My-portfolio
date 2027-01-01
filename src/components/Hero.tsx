@@ -166,7 +166,9 @@ export default function Hero() {
                 <img
                   src={PROFILE.photo.primary}
                   alt="Shivam Singh — IIT Patna"
-                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-cover object-[50%_20%]"
                 />
               </div>
             </div>

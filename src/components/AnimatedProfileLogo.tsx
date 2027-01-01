@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
+import { PROFILE } from '../data';
 
 export default function AnimatedProfileLogo() {
     const [isOpen, setIsOpen] = useState(false);
@@ -25,9 +26,9 @@ export default function AnimatedProfileLogo() {
             >
                 <div className="image-invert-wrapper w-full h-full">
                     <img
-                        src="/profile-sticker.png"
+                        src={PROFILE.photo.sticker}
                         alt="Profile Logo"
-                        className="w-full h-full object-cover object-top filter grayscale hover:grayscale-0 transition-all duration-300"
+                        className="w-full h-full object-cover object-[50%_20%] transition-all duration-300"
                     />
                 </div>
             </button>
@@ -60,9 +61,9 @@ export default function AnimatedProfileLogo() {
                             >
                                 <div className="w-full h-full flex flex-col items-center justify-center gap-6">
                                     <img
-                                        src="/profile-sticker.png"
-                                        alt="Shivam Singh"
-                                        className="w-full max-h-[60vh] object-contain drop-shadow-2xl"
+                                        src={PROFILE.photo.primary}
+                                        alt={PROFILE.name}
+                                        className="w-64 h-64 sm:w-80 sm:h-80 rounded-2xl object-cover object-[50%_20%] shadow-2xl"
                                     />
 
                                     <div className="text-center space-y-2">
