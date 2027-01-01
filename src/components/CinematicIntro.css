@@ -1,128 +1,419 @@
-.ci-root {
+.cinematic-intro {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 9999;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: var(--bg-primary);
+  padding: 24px;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    var(--bg-secondary) 0%,
+    var(--bg-primary) 58%,
+    color-mix(in srgb, var(--bg-secondary) 85%, var(--accent-1) 6%) 100%
+  );
   color: var(--text-main);
   isolation: isolate;
   user-select: none;
+  animation: ci-exit 0.9s cubic-bezier(0.16, 1, 0.3, 1) 8.1s forwards;
 }
 
-.ci-canvas {
+.ci-stars,
+.ci-grid,
+.ci-horizon,
+.ci-orbit,
+.ci-monogram,
+.ci-portal {
   position: absolute;
-  inset: 0;
+  pointer-events: none;
+}
+
+.ci-stars {
+  inset: -40%;
+  opacity: 0;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--accent-1) 45%, transparent) 1.2px, transparent 1.2px),
+    radial-gradient(color-mix(in srgb, var(--accent-2) 32%, transparent) 1.2px, transparent 1.2px);
+  background-size: 68px 68px, 108px 108px;
+  background-position: 0 0, 32px 42px;
+  will-change: transform, opacity;
+  animation:
+    ci-stars-in 1.8s ease 0.3s forwards,
+    ci-drift 20s linear infinite;
+}
+
+.ci-grid {
+  inset: 54% -20% -38%;
+  opacity: 0;
+  transform: perspective(520px) rotateX(62deg);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent-2) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-2) 14%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(transparent, #000 65%);
+  mask-image: linear-gradient(transparent, #000 65%);
+  animation: ci-grid-in 1.8s ease 0.45s forwards;
+}
+
+.ci-horizon {
+  width: 100%;
+  height: 1px;
+  top: 54%;
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent-1) 50%,
+    transparent 100%
+  );
+  box-shadow: 0 0 24px 3px color-mix(in srgb, var(--accent-1) 35%, transparent);
+  opacity: 0;
+  transform: scaleX(0.2);
+  animation: ci-horizon 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.ci-monogram {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(68px, 11vw, 136px);
+  color: var(--accent-1);
+  text-shadow: 0 8px 32px color-mix(in srgb, var(--accent-1) 24%, transparent);
+  will-change: transform, opacity;
+  animation: ci-monogram 1.7s cubic-bezier(0.16, 1, 0.3, 1) 0.75s both;
+}
+
+.ci-orbit {
+  width: min(44vw, 430px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent-1) 35%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent-1) 12%, transparent);
+  opacity: 0;
+  animation: ci-orbit 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.45s both;
+}
+
+.ci-orbit-two {
+  width: min(56vw, 540px);
+  border-color: color-mix(in srgb, var(--accent-2) 26%, transparent);
+  animation: ci-orbit-tilted 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.8s both;
+}
+
+/* Centered editorial stack prevents any vertical overlap across viewports */
+.ci-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 820px;
+  width: 100%;
+}
+
+.ci-portrait {
+  position: relative;
+  width: clamp(148px, 19vw, 224px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: scale(0.72);
+  will-change: transform, opacity;
+  animation: ci-portrait 1.3s cubic-bezier(0.16, 1, 0.3, 1) 2.55s forwards;
+}
+
+.ci-portrait img {
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: inherit;
+  border: 2px solid color-mix(in srgb, var(--accent-1) 45%, var(--card-border));
+  box-shadow: 0 18px 45px color-mix(in srgb, var(--accent-2) 18%, transparent);
 }
 
-.ci-paper-grain {
+.ci-portrait-ring {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--text-main) 8%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 36px 36px;
-  opacity: 0.45;
-  mask-image: radial-gradient(circle at 50% 45%, #000 15%, transparent 78%);
-}
-
-.ci-horizon-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: -14vh;
-  transform: translateX(-50%);
-  width: min(140vw, 1500px);
-  height: 36vh;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.ci-orbit-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(190px, 24vw, 270px);
-  height: clamp(190px, 24vw, 270px);
-}
-
-.ci-orbit-ring {
-  position: absolute;
+  inset: -11px;
+  border: 2px solid transparent;
+  border-top-color: var(--accent-1);
+  border-right-color: var(--accent-2);
   border-radius: 50%;
-  pointer-events: none;
+  animation: ci-spin 6s linear infinite;
 }
 
-.ci-orbit-ring--primary {
-  inset: -18px;
-  border: 1px solid color-mix(in srgb, var(--accent-1) 45%, transparent);
-  box-shadow: 0 0 28px color-mix(in srgb, var(--accent-1) 14%, transparent);
+.ci-identity {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: ci-text 0.9s cubic-bezier(0.16, 1, 0.3, 1) 3.7s forwards;
 }
 
-.ci-orbit-ring--tilted {
-  inset: -44px;
-  border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);
-  transform: perspective(650px) rotateX(68deg) rotateZ(-14deg);
+.ci-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  color: var(--text-muted);
+  text-transform: uppercase;
 }
 
-.ci-expertise-grid {
+.ci-identity h1 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 6.4vw, 76px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--text-main);
+}
+
+.ci-identity h1 span {
+  display: block;
+  background: linear-gradient(110deg, var(--accent-1), var(--accent-2));
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.ci-identity p {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  font-size: clamp(11px, 1.3vw, 14px);
+}
+
+.ci-college {
+  margin-top: 4px;
+  color: var(--accent-1) !important;
+  font-weight: 600;
+  letter-spacing: 0.28em !important;
+}
+
+.ci-expertise {
+  margin-top: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   max-width: 720px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: ci-text 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5.0s forwards;
 }
 
-.ci-expertise-pill {
-  padding: 7px 14px;
-  border-radius: 9999px;
+.ci-expertise span {
+  padding: 7px 13px;
   border: 1px solid var(--card-border);
+  border-radius: 9999px;
   background: var(--card-bg);
   backdrop-filter: blur(8px);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.ci-statement {
+  margin-top: 22px;
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.8vw, 19px);
+  font-weight: 500;
+  color: var(--text-main);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: ci-text 0.8s cubic-bezier(0.16, 1, 0.3, 1) 6.1s forwards;
+}
+
+.ci-statement span {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent-1);
+}
+
+.ci-signature {
+  position: absolute;
+  bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: ci-text 0.7s ease 6.8s forwards;
+}
+
+.ci-portal {
+  inset: -100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-1) 18%, var(--bg-primary)) 0%,
+    var(--bg-primary) 65%
+  );
+  transform: scale(0);
+  z-index: -1;
+  animation: ci-portal 1.15s cubic-bezier(0.4, 0, 0.2, 1) 7.3s forwards;
+}
+
+.ci-skip {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 8px 15px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(8px);
+  border-radius: 9999px;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ci-skip:hover {
+  color: var(--accent-1);
+  border-color: var(--accent-1);
+}
+
+.ci-skip span {
+  margin-left: 6px;
+}
+
+@keyframes ci-horizon {
+  to {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ci-stars-in {
+  to {
+    opacity: 0.75;
+  }
+}
+
+@keyframes ci-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(68px, 54px, 0);
+  }
+}
+
+@keyframes ci-grid-in {
+  to {
+    opacity: 0.65;
+  }
+}
+
+@keyframes ci-monogram {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes ci-orbit {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-20deg);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ci-orbit-tilted {
+  from {
+    opacity: 0;
+    transform: perspective(520px) rotateX(65deg) scale(0.55);
+  }
+  to {
+    opacity: 0.75;
+    transform: perspective(520px) rotateX(65deg) scale(1);
+  }
+}
+
+@keyframes ci-portrait {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ci-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ci-text {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ci-portal {
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes ci-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .ci-orbit-stage {
-    width: 172px;
-    height: 172px;
+  .ci-portrait {
+    width: 146px;
+    margin-bottom: 18px;
   }
 
-  .ci-orbit-ring--tilted {
-    inset: -28px;
-  }
-
-  .ci-expertise-grid {
+  .ci-expertise {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
+    gap: 7px;
     max-width: 340px;
   }
 
-  .ci-expertise-pill {
-    font-size: 10px;
+  .ci-expertise span {
+    font-size: 9px;
     padding: 7px 8px;
-    text-align: center;
+  }
+
+  .ci-skip {
+    top: 16px;
+    right: 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ci-root,
-  .ci-root * {
+  .cinematic-intro,
+  .cinematic-intro * {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
   }
 }
