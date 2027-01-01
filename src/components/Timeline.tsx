@@ -1,132 +1,93 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
-
-interface Experience {
-  role: string;
-  company: string;
-  period: string;
-  description: string;
-  bullets?: string[];
-  tags?: string[];
-  icon: string;
-}
-
-const experiences: Experience[] = [
-  {
-    role: "Research Intern – Multimodal Content Safety & AI-Assisted Generation",
-    company: "IIT Indore",
-    period: "May 2026 – August 2026",
-    description: "Supervisor: Dr. Nagendra Kumar, IIT Indore (publishes at AAAI)",
-    bullets: [
-      "Built a fully automated pipeline to synthesize multimodal hateful content using diffusion-generated backgrounds, indirect LLM prompting for captions, and Python/PIL overlay.",
-      "Curated a novel dataset of 10k+ synthetic memes across six hate categories (caste, gender, religion, politics, region, other), with paired neutral samples and automated annotations.",
-      "Led a vulnerability study testing 12 indirect prompt strategies on 6 major LLMs (GPT‑4o, Gemini, Claude, LLaMA 3, Mistral, Mixtral), measuring bypass rates and exposing safety filter weaknesses.",
-      "Collaborated with a PhD scholar to integrate the dataset into a multimodal hate-detection model; research paper submitted to AAAI (under review)."
-    ],
-    tags: ["LLM Safety/Red-Teaming", "Dataset Engineering", "Diffusion Models", "LoRA", "LN‑Tuning", "Contrastive Learning", "Ethical AI"],
-    icon: "🔬"
-  },
-  {
-    role: "Microsoft Learn Student Ambassador",
-    company: "Microsoft",
-    period: "March 2026 – Present",
-    description: "Selected as Microsoft Learn Student Ambassador representing Microsoft at IIT Patna. Contributor ID: studentamb_508115. Organizing AI/ML workshops and tech events for the IIT Patna student community. Part of a global network of 10,000+ student ambassadors. Working on Azure AI, GitHub, and Microsoft Learn content creation.",
-    icon: "🌟"
-  },
-  {
-    role: "Hybrid Programs Coordinator",
-    company: "Student Technical Council, IIT Patna",
-    period: "January 2026 – Present",
-    description: "Optimizing hybrid infrastructure for the Student Technical Council using advanced collaboration tools. Developing workflows for digital content delivery and real-time technical support. Analyzing program metrics to improve engagement and scale technical outreach.",
-    icon: "⚙️"
-  },
-  {
-    role: "Creative Team",
-    company: "Google Developer Group IIT Patna",
-    period: "Dec 2025 – Jan 2026",
-    description: "Contributed to creative and tech initiatives for GDG events and tech community engagement at IIT Patna.",
-    icon: "🎨"
-  },
-  {
-    role: "Data Analytics Intern",
-    company: "InAmigos Foundation",
-    period: "Sep 2025 – Oct 2025",
-    description: "Developed Python-based automation workflows for social media content generation. Created digital content strategy reaching 10,000+ audience. Led cross-functional projects between design and tech teams. Resolved critical platform issues improving deployment reliability by 40%.",
-    icon: "💼"
-  },
-  {
-    role: "B.S. (Bachelor of Science) Computer Science & Data Analytics",
-    company: "IIT Patna",
-    period: "2025 – 2029",
-    description: "Semester 4 | Current CPI: 9.25 / 10.0. Focus on Data Structures, Algorithms, Machine Learning, and Statistical Analysis. 3x Hackathon Winner across 10+ hackathons and active participant in technical clubs.",
-    icon: "🎓"
-  }
-];
+import { ExternalLink } from 'lucide-react';
+import { EXPERIENCES, BUILD_MILESTONES, type ExperienceItem } from '../data';
 
 export default function Timeline() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end center"]
+    offset: ['start center', 'end center'],
   });
 
   const scaleY = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   return (
-    <section id="journey" className="relative py-32 px-6 md:px-12 lg:px-24 bg-[var(--bg-secondary)] text-[var(--text-main)] overflow-hidden transition-colors duration-400">
+    <section id="journey" aria-labelledby="journey-heading" className="relative py-28 px-6 md:px-12 lg:px-24 bg-[var(--bg-secondary)] text-[var(--text-main)] overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="mb-24 text-center md:text-left">
-          <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 05. journey</span>
-          <h2 className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">Education & Timeline</h2>
+        <div className="mb-20 text-center md:text-left">
+          <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 06. journey</span>
+          <h2 id="journey-heading" className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">
+            Experience &amp; Education
+          </h2>
         </div>
 
         <div ref={containerRef} className="relative max-w-5xl mx-auto flex flex-col items-center">
-
-          {/* Animated Central Line */}
           <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-[var(--card-border)] -translate-x-1/2 hidden md:block">
             <motion.div
               style={{ scaleY, transformOrigin: 'top' }}
-              className="absolute top-0 left-0 w-full h-full bg-[var(--accent-1)] z-0 shadow-[0_0_15px_var(--accent-1)]"
+              className="absolute top-0 left-0 w-full h-full bg-[var(--accent-1)] z-0"
             />
           </div>
 
-          <div className="w-full flex flex-col gap-16 md:gap-32">
-            {experiences.map((exp, index) => {
+          <div className="w-full flex flex-col gap-12 md:gap-20">
+            {EXPERIENCES.map((exp, index) => {
               const isEven = index % 2 === 0;
               return (
-                <div key={index} className="relative flex flex-col md:flex-row items-center w-full group">
-
-                  {/* Heartbeat pulse dot */}
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    whileInView={{ scale: 1 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden md:flex items-center justify-center"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-[var(--bg-primary)] border-4 border-[var(--accent-1)] shadow-[0_0_15px_var(--accent-1)] animate-pulse" />
-                  </motion.div>
-
-                  {/* Left Column (Empty for odd, Content for even) */}
-                  <div className="w-full md:w-1/2 flex justify-end md:pr-16 mb-8 md:mb-0">
-                    {isEven && (
-                      <TimelineCard exp={exp} side="right" />
-                    )}
+                <div key={exp.id} className="relative flex flex-col md:flex-row items-center w-full group">
+                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 hidden md:flex items-center justify-center">
+                    <div className="w-4 h-4 rounded-full bg-[var(--bg-primary)] border-4 border-[var(--accent-1)]" />
                   </div>
 
-                  {/* Right Column (Content for odd, Empty for even) */}
-                  <div className="w-full md:w-1/2 flex justify-start md:pl-16">
-                    {!isEven && (
-                      <TimelineCard exp={exp} side="left" />
-                    )}
+                  <div className="w-full md:w-1/2 flex justify-end md:pr-12">
+                    {isEven && <TimelineCard exp={exp} side="right" />}
                   </div>
 
+                  <div className="w-full md:w-1/2 flex justify-start md:pl-12">
+                    {!isEven && <TimelineCard exp={exp} side="left" />}
+                  </div>
                 </div>
               );
             })}
+          </div>
+        </div>
+
+        {/* From the Field — Verified LinkedIn & Hackathon Build Notes */}
+        <div className="mt-24 pt-14 border-t border-[var(--card-border)]">
+          <div className="mb-8">
+            <span className="text-[var(--accent-1)] font-mono text-xs tracking-widest uppercase">
+              From the Field
+            </span>
+            <h3 className="text-2xl md:text-3xl font-bold font-[family-name:--font-display] mt-1">
+              Selected Build Notes &amp; Community Milestones
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {BUILD_MILESTONES.map((m) => (
+              <div
+                key={m.id}
+                className="p-6 rounded-xl bg-[var(--bg-primary)] border border-[var(--card-border)] flex flex-col justify-between hover:border-[var(--accent-1)]/60 transition-colors"
+              >
+                <div>
+                  <div className="text-[11px] font-mono text-[var(--accent-1)] mb-2">{m.date} · {m.context}</div>
+                  <h4 className="font-bold font-[family-name:--font-display] text-base mb-2">{m.title}</h4>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-4">{m.summary}</p>
+                </div>
+                <a
+                  href={m.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent-1)] hover:underline"
+                >
+                  {m.linkLabel} <ExternalLink size={12} />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -134,54 +95,53 @@ export default function Timeline() {
   );
 }
 
-function TimelineCard({ exp, side }: { exp: Experience, side: 'left' | 'right' }) {
+function TimelineCard({ exp, side }: { exp: ExperienceItem; side: 'left' | 'right' }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: side === 'left' ? 50 : -50 }}
+    <motion.article
+      initial={{ opacity: 0, x: side === 'left' ? 30 : -30 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, type: "spring" }}
-      className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-8 backdrop-blur-md shadow-lg hover:border-[var(--accent-1)] hover:shadow-[0_0_20px_rgba(0,0,0,0.1)] transition-all duration-300 relative"
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.5 }}
+      className="w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl p-7 backdrop-blur-sm hover:border-[var(--accent-1)]/60 transition-colors relative"
     >
-      <div className="absolute top-8 right-8 text-4xl opacity-20 group-hover:opacity-100 transition-opacity">
-        {exp.icon}
+      <div className="flex items-center justify-between gap-3 mb-4">
+        <span className="inline-block px-3 py-1 rounded-full bg-[var(--accent-1)]/10 text-[var(--accent-1)] font-mono text-xs border border-[var(--accent-1)]/20">
+          {exp.period}
+        </span>
+        <span className="text-2xl opacity-70" aria-hidden="true">{exp.icon}</span>
       </div>
 
-      <span className="inline-block px-4 py-1 rounded-full bg-[var(--accent-1)]/10 text-[var(--accent-1)] font-mono text-sm border border-[var(--accent-1)]/20 shadow-[0_0_10px_var(--accent-1)] mb-6">
-        {exp.period}
-      </span>
-
-      <h3 className="text-2xl font-bold font-[family-name:--font-display] text-[var(--text-main)] mb-2 group-hover:text-[var(--accent-1)] transition-colors">
-        {exp.company}
+      <h3 className="text-xl font-bold font-[family-name:--font-display] text-[var(--text-main)] mb-1">
+        {exp.organization}
       </h3>
-      <h4 className="text-xl font-[family-name:--font-display] text-[var(--accent-2)] mb-4">
+      <h4 className="text-base font-mono text-[var(--accent-1)] mb-3">
         {exp.role}
       </h4>
 
-      <p className="text-[var(--text-muted)] font-[family-name:--font-sans] leading-relaxed">
-        {exp.description}
+      <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+        {exp.summary}
       </p>
 
-      {exp.bullets && exp.bullets.length > 0 && (
-        <ul className="mt-4 space-y-3">
+      {exp.bullets.length > 0 && (
+        <ul className="mt-4 space-y-2">
           {exp.bullets.map((bullet, i) => (
-            <li key={i} className="flex items-start gap-3 text-[var(--text-muted)] font-[family-name:--font-sans] text-[14px] leading-relaxed">
+            <li key={i} className="flex items-start gap-2.5 text-[var(--text-muted)] text-xs md:text-sm leading-relaxed">
               <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-1)] flex-shrink-0" />
-              {bullet}
+              <span>{bullet}</span>
             </li>
           ))}
         </ul>
       )}
 
-      {exp.tags && exp.tags.length > 0 && (
+      {exp.tags.length > 0 && (
         <div className="mt-5 flex flex-wrap gap-2">
-          {exp.tags.map((tag, i) => (
-            <span key={i} className="px-3 py-1 text-[11px] font-mono rounded-full bg-[var(--accent-1)]/5 text-[var(--accent-1)] border border-[var(--accent-1)]/15">
+          {exp.tags.map((tag) => (
+            <span key={tag} className="px-2.5 py-0.5 text-[11px] font-mono rounded-full bg-[var(--bg-primary)] text-[var(--text-muted)] border border-[var(--card-border)]">
               {tag}
             </span>
           ))}
         </div>
       )}
-    </motion.div>
+    </motion.article>
   );
 }

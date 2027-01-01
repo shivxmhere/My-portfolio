@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
-
 /* DEFAULT — Dark Intelligence */
 :root {
   --bg-primary: #050d1a;
@@ -10,41 +7,36 @@
   --accent-1: #00d4ff;
   --accent-2: #7c3aed;
   --text-main: #f0f6ff;
-  --text-muted: #8892a4;
-  --card-bg: rgba(255, 255, 255, 0.05);
-  --card-border: rgba(0, 212, 255, 0.2);
+  --text-muted: #94a3b8;
+  --card-bg: rgba(15, 23, 42, 0.65);
+  --card-border: rgba(0, 212, 255, 0.18);
   --particle-color: #00d4ff;
 }
 
-/* Theme 2 — Light Precision */
+/* Theme 2 — Editorial Light */
 [data-theme="light"] {
   --bg-primary: #f8f5f0;
   --bg-secondary: #edeae4;
-  --accent-1: #e85d26;
-  --accent-2: #111111;
-  --text-main: #1a1a1a;
-  --text-muted: #555555;
-  --card-bg: #ffffff;
-  --card-border: #111111;
-  --particle-color: #e85d26;
+  --accent-1: #d94e1f;
+  --accent-2: #1e293b;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(17, 24, 39, 0.15);
+  --particle-color: #d94e1f;
 }
 
-/* Theme 3 — Neon Hacker */
+/* Theme 3 — Cyber Terminal (Refined Hacker) */
 [data-theme="hacker"] {
-  --bg-primary: #000000;
-  --bg-secondary: #0a0a0a;
-  --accent-1: #00ff41;
-  --accent-2: #ff0080;
-  --text-main: #00ff41;
-  --text-muted: #00aa2a;
-  --card-bg: rgba(0, 255, 65, 0.03);
-  --card-border: #00ff41;
-  --particle-color: #00ff41;
-}
-
-* {
-  transition: background-color 0.4s ease, color 0.4s ease,
-    border-color 0.4s ease, box-shadow 0.4s ease;
+  --bg-primary: #030706;
+  --bg-secondary: #08110d;
+  --accent-1: #00e676;
+  --accent-2: #ff2a85;
+  --text-main: #e2f5ea;
+  --text-muted: #6ee7b7;
+  --card-bg: rgba(0, 230, 118, 0.04);
+  --card-border: rgba(0, 230, 118, 0.25);
+  --particle-color: #00e676;
 }
 
 @theme {
@@ -70,19 +62,23 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Custom Cursor */
-.cursor-dot {
-  width: 10px;
-  height: 10px;
-  background-color: var(--accent-1);
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--accent-1);
+  outline-offset: 3px;
 }
 
-.cursor-outline {
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--accent-1);
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Lenis */
@@ -111,12 +107,10 @@ html.lenis {
     color: var(--accent-1);
     text-shadow: 0 0 10px var(--accent-1);
   }
-
   50% {
     color: var(--accent-2);
     text-shadow: 0 0 10px var(--accent-2);
   }
-
   100% {
     color: var(--accent-1);
     text-shadow: 0 0 10px var(--accent-1);
@@ -131,7 +125,6 @@ html.lenis {
   0% {
     background-position: 200% 0;
   }
-
   100% {
     background-position: -200% 0;
   }

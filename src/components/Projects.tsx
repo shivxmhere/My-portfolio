@@ -1,191 +1,299 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Github, ExternalLink } from 'lucide-react';
+import { Github, ExternalLink, Search, ArrowUpRight, Users, User } from 'lucide-react';
+import { FLAGSHIP_PROJECTS, ARCHIVE_PROJECTS, type ProjectRecord, type ProjectCategory } from '../data';
 
-const projects = [
-  {
-    title: "NyayaMitra",
-    badge: "🏆 1st Place — TRAE Re{Vibe} Hackathon",
-    description: "AI Legal Co-Pilot for India's undertrial prisoners. Led a team building a Hindi/Hinglish legal-rights assistant using LLM fine-tuning and a RAG pipeline for accessible justice.",
-    category: "AI/ML",
-    tags: ["LLM Fine-tuning", "RAG", "VectorDB", "FastAPI", "Next.js"],
-    github: "https://github.com/shivxmhere"
-  },
-  {
-    title: "MedLexica",
-    badge: "Top 29 / 1000+ Teams",
-    description: "Production-grade clinical AI system utilizing semantic vector search, knowledge graphs, and cross-encoder re-ranking in a hybrid RAG pipeline. Powered by a QLoRA fine-tuned Phi-3-mini model.",
-    category: "AI/ML",
-    tags: ["Phi-3", "QLoRA", "FAISS", "FastAPI"],
-    github: "https://github.com/shivxmhere"
-  },
-  {
-    title: "AutoResearch Agent",
-    description: "Designed a 5-agent LangGraph pipeline (Searcher, Reader, Analyst, Fact Checker, Reporter) that generates full intelligence reports in ~90 seconds with an adversarial fact-checker.",
-    category: "AI/ML",
-    tags: ["LangGraph", "Multi-Agent", "LLMs", "Python"],
-    github: "https://github.com/shivxmhere"
-  },
-  {
-    title: "AGORA",
-    description: "Production-grade AI Agent Marketplace where developers publish autonomous agents and users discover, deploy, and chain them into complex pipelines. Unified interface for agentic execution.",
-    category: "AI/ML",
-    tags: ["AI Agents", "Marketplace", "Docker", "Pipelines"],
-    github: "https://github.com/shivxmhere"
-  },
-  {
-    title: "RAGE OS",
-    description: "A comprehensive Student OS integrating productivity, analytics, and academic tools into one cohesive web ecosystem.",
-    category: "Web",
-    tags: ["Next.js", "TailwindCSS", "EdTech", "Analytics"],
-    github: "https://github.com/shivxmhere"
-  },
-  {
-    title: "Automated Content Gen",
-    description: "Python-based automation workflows reducing manual effort by 60% for social media and digital content pipelines.",
-    category: "Data",
-    tags: ["Python", "Automation", "Data Pipelines"],
-    github: "https://github.com/shivxmhere"
-  }
-];
+const ProjectCaseStudyModal = lazy(() => import('./ProjectCaseStudyModal'));
 
-const FilterButton = ({ label, active, onClick }: { key?: React.Key, label: string, active: boolean, onClick: () => void }) => (
-  <button
-    onClick={onClick}
-    className={`px-6 py-2 rounded-full font-mono text-sm transition-all duration-300 ${active
-      ? "bg-[var(--accent-1)] text-[var(--bg-primary)] shadow-[0_0_15px_var(--accent-1)]"
-      : "bg-[var(--card-bg)] text-[var(--text-main)] hover:text-[var(--accent-1)] border border-[var(--card-border)]"
-      }`}
-  >
-    {label}
-  </button>
-);
+const CATEGORIES: Array<'All' | ProjectCategory> = ['All', 'AI/ML', 'Agents', 'Web', 'Mobile', 'Data'];
 
 export default function Projects() {
-  const [filter, setFilter] = useState('All');
-  const filters = ['All', 'AI/ML', 'Web', 'Data'];
+  const [filter, setFilter] = useState<'All' | ProjectCategory>('All');
+  const [query, setQuery] = useState('');
+  const [activeProject, setActiveProject] = useState<ProjectRecord | null>(null);
 
-  const filteredProjects = projects.filter(p => filter === 'All' || p.category === filter);
+  const matchesFilter = (p: ProjectRecord) => {
+    const catOk = filter === 'All' || p.category === filter;
+    const q = query.trim().toLowerCase();
+    const searchOk =
+      !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.tagline.toLowerCase().includes(q) ||
+      p.technologies.some((t) => t.toLowerCase().includes(q));
+    return catOk && searchOk;
+  };
+
+  const spotlight = FLAGSHIP_PROJECTS[0]; // Krishi-Kishan
+  const flagshipGrid = FLAGSHIP_PROJECTS.slice(1).filter(matchesFilter);
+  const archiveGrid = ARCHIVE_PROJECTS.filter(matchesFilter);
 
   return (
-    <section id="projects" className="relative py-32 px-6 md:px-12 lg:px-24 bg-[var(--bg-primary)] text-[var(--text-main)] overflow-hidden transition-colors duration-400">
+    <section id="projects" aria-labelledby="projects-heading" className="relative py-28 px-6 md:px-12 lg:px-24 bg-[var(--bg-primary)] text-[var(--text-main)] overflow-hidden">
       <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 03. projects</span>
+            <h2 id="projects-heading" className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">
+              Featured Engineering Work
+            </h2>
+          </div>
 
-        <div className="mb-12">
-          <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 04. projects</span>
-          <h2 className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">Featured Work</h2>
+          <div className="relative w-full md:w-72">
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter by name or tech..."
+              aria-label="Filter projects by name or technology"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)] text-sm font-mono text-[var(--text-main)] placeholder-[var(--text-muted)] focus:border-[var(--accent-1)] outline-none"
+            />
+          </div>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-4 mb-16">
-          {filters.map(f => (
-            <FilterButton key={f} label={f} active={filter === f} onClick={() => setFilter(f)} />
+        <div className="flex flex-wrap gap-3 mb-12" role="tablist" aria-label="Project categories">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={filter === cat}
+              onClick={() => setFilter(cat)}
+              className={`px-5 py-2 rounded-full font-mono text-xs transition-all duration-200 ${
+                filter === cat
+                  ? 'bg-[var(--accent-1)] text-[var(--bg-primary)] font-bold'
+                  : 'bg-[var(--card-bg)] text-[var(--text-main)] border border-[var(--card-border)] hover:border-[var(--accent-1)]'
+              }`}
+            >
+              {cat}
+            </button>
           ))}
         </div>
 
-        {/* Featured Project - Krishi-Net */}
-        {(filter === 'All' || filter === 'AI/ML') && (
+        {/* Primary Spotlight — Krishi-Kishan */}
+        {matchesFilter(spotlight) && (
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.6 }}
-            className="mb-24 relative rounded-2xl overflow-hidden group p-[2px]" /* Container for gradient border */
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5 }}
+            className="mb-16 rounded-2xl border border-[var(--card-border)] bg-[var(--bg-secondary)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
           >
-            {/* Rotating Gradient Background */}
-            <div className="absolute inset-[-50%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_180deg,var(--accent-1)_270deg,var(--accent-2)_360deg)] animate-[spin_4s_linear_infinite] opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
-
-            {/* Inner Content */}
-            <div className="relative bg-[var(--bg-secondary)] rounded-2xl z-10 flex flex-col lg:flex-row overflow-hidden backdrop-blur-md">
-              <div className="p-8 md:p-12 lg:w-1/2 flex flex-col justify-center">
-                <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest mb-4">FEATURED PROJECT</span>
-                <h3 className="text-[36px] font-bold font-[family-name:--font-display] mb-6 drop-shadow-[0_0_15px_var(--accent-1)]">Krishi-Net</h3>
-
-                <p className="text-[var(--text-muted)] leading-relaxed mb-4 text-[18px] font-[family-name:--font-sans]">
-                  "An AI-powered agricultural intelligence platform built to empower farmers with real-time crop disease detection, yield predictions, and market insights using Python, NLP, and Machine Learning."
-                </p>
-
-                <p className="text-[var(--accent-2)] italic opacity-90 mb-8 border-l-4 border-[var(--accent-2)] pl-4 py-1">
-                  "Built to bridge the AI gap in Indian agriculture"
-                </p>
-
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {["Python", "NLP", "Machine Learning", "FastAPI"].map(tag => (
-                    <span key={tag} className="text-sm font-mono text-[var(--text-main)] opacity-70 border border-[var(--text-muted)] rounded-full px-3 py-1">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex gap-4">
-                  <a href="https://github.com/shivxmhere" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-transparent border border-[var(--text-main)] rounded-md font-mono text-sm hover:border-[var(--accent-1)] hover:text-[var(--accent-1)] hover:shadow-[0_0_15px_var(--accent-1)] transition-all">
-                    <Github size={18} /> GitHub ↗
-                  </a>
-                  <a href="https://krishi-net-1-0.vercel.app/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-[var(--accent-1)] text-[var(--bg-primary)] rounded-md font-mono text-sm font-bold shadow-[0_0_15px_transparent] hover:shadow-[0_0_20px_var(--accent-1)] transition-all">
-                    <ExternalLink size={18} /> Live Demo ↗
-                  </a>
-                </div>
+            <div className="p-8 md:p-10 lg:col-span-7 flex flex-col justify-center">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="text-[var(--accent-1)] font-mono text-xs tracking-widest uppercase">
+                  Primary Flagship · {spotlight.role}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[var(--card-bg)] border border-[var(--card-border)] text-[var(--text-muted)]">
+                  {spotlight.status.replace('-', ' ')}
+                </span>
               </div>
 
-              {/* Mockup Placeholder with Glow */}
-              <div className="lg:w-1/2 bg-[var(--card-bg)] border-l border-[var(--card-border)] relative flex items-center justify-center min-h-[300px] overflow-hidden group-hover:bg-[rgba(255,255,255,0.02)] transition-colors">
-                <div className="absolute inset-0 bg-[var(--accent-1)] opacity-5 blur-[100px] group-hover:opacity-20 transition-opacity duration-700" />
-                <div className="relative z-10 w-3/4 h-3/4 rounded-lg bg-[var(--bg-primary)] border border-[var(--card-border)] shadow-2xl flex flex-col overflow-hidden">
-                  <div className="h-8 bg-[var(--bg-secondary)] border-b border-[var(--card-border)] flex items-center px-4 gap-2">
-                    <div className="w-3 h-3 rounded-full bg-red-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
-                    <div className="w-3 h-3 rounded-full bg-green-500/50" />
-                  </div>
-                  <div className="p-4 font-mono text-xs text-[var(--accent-1)] opacity-70">
-                    <p className="animate-pulse">{'>'} Starting Krishi-Net prediction engine...</p>
-                    <p className="mt-2 text-[var(--accent-2)]">{'>'} Model loaded: CNN_Disease_V2.keras</p>
-                    <p className="mt-2 text-[var(--text-main)]">{'>'} Awaiting image input...</p>
-                  </div>
+              <h3 className="text-3xl md:text-4xl font-bold font-[family-name:--font-display] mb-2">
+                {spotlight.name}
+              </h3>
+              <p className="text-base font-mono text-[var(--accent-1)] mb-4">{spotlight.tagline}</p>
+              <p className="text-[var(--text-muted)] leading-relaxed mb-6">
+                {spotlight.problemStatement}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mb-8">
+                {spotlight.technologies.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-xs font-mono text-[var(--text-main)] bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-full px-3 py-1"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(spotlight)}
+                  className="px-5 py-2.5 rounded-md bg-[var(--accent-1)] text-[var(--bg-primary)] font-mono text-xs font-bold hover:opacity-90 transition-opacity"
+                >
+                  Read Case Study →
+                </button>
+                <a
+                  href={spotlight.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[var(--card-border)] font-mono text-xs hover:border-[var(--accent-1)] hover:text-[var(--accent-1)] transition-colors"
+                >
+                  <Github size={16} /> GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            {/* Architecture Illustration Panel */}
+            <div className="lg:col-span-5 bg-[var(--bg-primary)] border-t lg:border-t-0 lg:border-l border-[var(--card-border)] p-8 flex flex-col justify-between">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[var(--text-muted)] mb-4">
+                Architecture Overview (Illustration)
+              </div>
+              <div className="space-y-3 font-mono text-xs">
+                <div className="p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)]">
+                  <div className="text-[var(--accent-1)] font-bold mb-1">Frontend (React + TypeScript)</div>
+                  <div className="text-[var(--text-muted)]">Dashboard · Crop Doctor · Bavanya Companion · Marketplace</div>
+                </div>
+                <div className="text-center text-[var(--accent-1)]">↓ REST API / JWT Auth</div>
+                <div className="p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)]">
+                  <div className="text-[var(--accent-1)] font-bold mb-1">Backend (FastAPI + Python)</div>
+                  <div className="text-[var(--text-muted)]">auth · farmers · farms · ai · market · marketplace</div>
+                </div>
+                <div className="text-center text-[var(--accent-1)]">↓ SQLAlchemy + Alembic</div>
+                <div className="p-3 rounded-lg bg-[var(--card-bg)] border border-[var(--card-border)]">
+                  <div className="text-[var(--accent-1)] font-bold mb-1">Persistence (PostgreSQL)</div>
+                  <div className="text-[var(--text-muted)]">Versioned schema migrations &amp; farmer profiles</div>
                 </div>
               </div>
             </div>
           </motion.div>
         )}
 
-        {/* Other Projects Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode='popLayout'>
-            {filteredProjects.map((project, idx) => (
-              <motion.div
+        {/* Flagship Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-24">
+          <AnimatePresence mode="popLayout">
+            {flagshipGrid.map((project) => (
+              <motion.article
                 layout
-                key={project.title}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                className="group flex flex-col bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-8 backdrop-blur-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_30px_-5px_var(--card-border)] hover:border-[var(--accent-1)]"
+                key={project.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
+                className="group flex flex-col bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl p-7 backdrop-blur-sm hover:border-[var(--accent-1)] transition-all duration-300"
               >
-                <div className="flex justify-between items-start mb-4">
-                  <div className="text-[var(--accent-1)]"><ExternalLink size={28} /></div>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-[var(--text-muted)] hover:text-[var(--accent-1)] transition-colors">
-                    <Github size={20} />
-                  </a>
+                <div className="flex justify-between items-start gap-3 mb-4">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-[var(--bg-primary)] border border-[var(--card-border)] text-[var(--text-muted)]">
+                    {project.attribution === 'team' ? <Users size={11} /> : <User size={11} />}
+                    {project.attribution === 'team' ? project.teamName || 'Team' : 'Solo'}
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${project.name} GitHub repository`}
+                      className="text-[var(--text-muted)] hover:text-[var(--accent-1)] transition-colors"
+                    >
+                      <Github size={18} />
+                    </a>
+                    {project.liveDemoUrl && (
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.name} live demo`}
+                        className="text-[var(--text-muted)] hover:text-[var(--accent-1)] transition-colors"
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                {project.badge && (
-                  <span className="inline-block w-fit px-3 py-1 mb-3 rounded-full text-[11px] font-mono bg-[var(--accent-1)]/10 text-[var(--accent-1)] border border-[var(--accent-1)]/25">
-                    {project.badge}
-                  </span>
-                )}
+                <h3 className="text-xl font-bold font-[family-name:--font-display] text-[var(--text-main)] group-hover:text-[var(--accent-1)] transition-colors mb-1">
+                  {project.name}
+                </h3>
+                <p className="text-xs font-mono text-[var(--accent-1)] mb-3">{project.tagline}</p>
+                <p className="text-sm text-[var(--text-muted)] flex-grow leading-relaxed mb-5">
+                  {project.problemStatement}
+                </p>
 
-                <h3 className="text-2xl font-bold font-[family-name:--font-display] text-[var(--text-main)] group-hover:text-[var(--accent-1)] transition-colors mb-3">{project.title}</h3>
-                <p className="text-[var(--text-muted)] font-[family-name:--font-sans] flex-grow leading-relaxed mb-8">{project.description}</p>
-
-                <div className="flex flex-wrap gap-3 mt-auto">
-                  {project.tags.map(tag => (
-                    <span key={tag} className="font-mono text-[12px] text-[var(--accent-2)]">{tag}</span>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {project.technologies.slice(0, 4).map((tag) => (
+                    <span key={tag} className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[var(--bg-primary)] text-[var(--text-muted)] border border-[var(--card-border)]">
+                      {tag}
+                    </span>
                   ))}
                 </div>
-              </motion.div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveProject(project)}
+                  className="mt-auto inline-flex items-center gap-1.5 text-xs font-mono text-[var(--accent-1)] hover:underline w-fit"
+                >
+                  View Case Study <ArrowUpRight size={14} />
+                </button>
+              </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
+
+        {/* Tier 2 — Engineering Archive */}
+        {archiveGrid.length > 0 && (
+          <div>
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-t border-[var(--card-border)] pt-12">
+              <div>
+                <span className="text-[var(--accent-1)] font-mono text-xs tracking-widest uppercase">
+                  Engineering Archive
+                </span>
+                <h3 className="text-2xl md:text-3xl font-bold font-[family-name:--font-display] mt-1">
+                  More Experiments &amp; Focused Builds
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-[var(--text-muted)]">
+                {archiveGrid.length} verified repositories
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {archiveGrid.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col justify-between p-5 rounded-xl bg-[var(--card-bg)] border border-[var(--card-border)] hover:border-[var(--accent-1)]/60 transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-primary)] text-[var(--accent-1)]">
+                        {item.category}
+                      </span>
+                      <div className="flex items-center gap-2.5">
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${item.name} GitHub`}
+                          className="text-[var(--text-muted)] hover:text-[var(--accent-1)]"
+                        >
+                          <Github size={15} />
+                        </a>
+                        {item.liveDemoUrl && (
+                          <a
+                            href={item.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${item.name} Live Demo`}
+                            className="text-[var(--text-muted)] hover:text-[var(--accent-1)]"
+                          >
+                            <ExternalLink size={15} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <h4 className="font-bold font-[family-name:--font-display] text-base mb-1">{item.name}</h4>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed mb-3">{item.tagline}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveProject(item)}
+                    className="text-[11px] font-mono text-[var(--accent-1)] hover:underline text-left"
+                  >
+                    Details →
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
+
+      <Suspense fallback={null}>
+        <ProjectCaseStudyModal project={activeProject} onClose={() => setActiveProject(null)} />
+      </Suspense>
     </section>
   );
 }

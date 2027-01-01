@@ -1,18 +1,28 @@
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useState, useEffect } from 'react';
-import { Menu, X, Download } from 'lucide-react';
+import { Menu, X, Download, Search } from 'lucide-react';
 import ThemeSwitcher from './ThemeSwitcher';
 import AnimatedProfileLogo from './AnimatedProfileLogo';
+import { PROFILE } from '../data';
 
-export default function Header() {
+interface HeaderProps {
+  onOpenCommandPalette?: () => void;
+}
+
+export default function Header({ onOpenCommandPalette }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -46,11 +56,11 @@ export default function Header() {
 
   const navLinks = [
     { label: 'About', href: '#about' },
-    { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Research', href: '#research' },
     { label: 'Journey', href: '#journey' },
-    { label: 'Achievements', href: '#achievements' },
-    { label: 'Activity', href: '#github' },
+    { label: 'Awards', href: '#achievements' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -59,12 +69,18 @@ export default function Header() {
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
-          ? 'bg-[var(--bg-primary)]/80 backdrop-blur-[20px] border-b border-[var(--card-bg)] shadow-[0_4px_30px_rgba(0,0,0,0.1)] py-4'
-          : 'bg-transparent py-6'
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${scrolled
+          ? 'bg-[var(--bg-primary)]/85 backdrop-blur-xl border-b border-[var(--card-border)] shadow-sm py-3.5'
+          : 'bg-transparent py-5'
           }`}
       >
+        {/* Reading Progress Bar */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 left-0 h-[2px] bg-[var(--accent-1)] transition-[width] duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
         <div className="max-w-7xl mx-auto px-6 h-full flex justify-between items-center">
 
           {/* Logo Left */}
@@ -103,31 +119,56 @@ export default function Header() {
               })}
             </nav>
 
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label="Open command palette"
+                className="flex items-center gap-2 px-3 py-2 rounded-md border border-[var(--card-border)] bg-[var(--card-bg)] text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent-1)] hover:border-[var(--accent-1)] transition-colors"
+              >
+                <Search size={14} />
+                <span>⌘K</span>
+              </button>
+            )}
+
             <a
-              href="/Shivam_Singh_Resume.pdf"
+              href={PROFILE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-transparent border border-[var(--accent-1)] text-[var(--accent-1)] rounded-md font-mono text-sm tracking-widest hover:bg-[var(--accent-1)]/10 hover:shadow-[0_0_15px_var(--accent-1)] transition-all duration-300"
+              className="flex items-center gap-2 px-4 py-2 bg-transparent border border-[var(--accent-1)] text-[var(--accent-1)] rounded-md font-mono text-xs tracking-widest hover:bg-[var(--accent-1)]/10 transition-all duration-300"
             >
-              <Download size={16} /> Resume
+              <Download size={15} /> Resume
             </a>
           </div>
 
           {/* Mobile Right */}
-          <div className="flex lg:hidden items-center gap-4">
+          <div className="flex lg:hidden items-center gap-3">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label="Search portfolio"
+                className="p-2 rounded-md border border-[var(--card-border)] text-[var(--accent-1)]"
+              >
+                <Search size={18} />
+              </button>
+            )}
             <a
-              href="/Shivam_Singh_Resume.pdf"
+              href={PROFILE.resumePath}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-transparent border border-[var(--accent-1)] text-[var(--accent-1)] rounded-md font-mono text-xs tracking-widest hover:bg-[var(--accent-1)]/10 transition-colors duration-300"
+              className="flex items-center gap-1.5 px-3 py-2 bg-transparent border border-[var(--accent-1)] text-[var(--accent-1)] rounded-md font-mono text-xs tracking-widest hover:bg-[var(--accent-1)]/10 transition-colors duration-300"
             >
               <Download size={14} /> <span className="hidden sm:inline">Resume</span>
             </a>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
               className="p-2 text-[var(--accent-1)]"
             >
-              <Menu size={28} />
+              <Menu size={26} />
             </button>
           </div>
 

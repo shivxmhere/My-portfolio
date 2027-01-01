@@ -10,8 +10,11 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -20,29 +23,37 @@ export default function Layout({ children }: LayoutProps) {
       touchMultiplier: 2,
     });
 
+    let rafId = 0;
     function raf(time: number) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);
 
   return (
-    <div className="bg-[var(--bg-primary)] text-[var(--text-main)] min-h-screen font-sans selection:bg-[var(--accent-1)] selection:text-[var(--bg-primary)] transition-colors duration-400">
+    <div className="bg-[var(--bg-primary)] text-[var(--text-main)] min-h-screen font-sans selection:bg-[var(--accent-1)] selection:text-[var(--bg-primary)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[2000] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[var(--accent-1)] focus:text-[var(--bg-primary)] focus:font-mono focus:text-xs"
+      >
+        Skip to content
+      </a>
       <CustomCursor />
-      <div className="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden md:flex">
+      <div className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden md:flex">
         <ThemeSwitcher />
       </div>
       <motion.main
+        id="main-content"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
         {children}
       </motion.main>

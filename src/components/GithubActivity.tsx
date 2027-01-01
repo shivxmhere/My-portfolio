@@ -1,130 +1,156 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { Github, ExternalLink, User, GitPullRequest, CheckCircle } from 'lucide-react';
+import { Github, ExternalLink } from 'lucide-react';
+import { PROFILE } from '../data';
+
+interface GithubStatsPayload {
+  available: boolean;
+  publicRepos?: number;
+  followers?: number;
+  totalStars?: number;
+  topLanguages?: { name: string; count: number; percent: number }[];
+}
 
 export default function GithubActivity() {
-    return (
-        <section id="github" className="relative py-32 px-6 md:px-12 lg:px-24 bg-[var(--bg-secondary)] text-[var(--text-main)] overflow-hidden transition-colors duration-400">
-            <div className="relative z-10 max-w-7xl mx-auto">
-                <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-                    <div>
-                        <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 07. code_activity</span>
-                        <h2 className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">GitHub Activity</h2>
-                        <p className="text-[var(--text-muted)] text-md mt-2 font-mono max-w-xl">
-                            {'>'} Actively building in <span className="text-[var(--text-main)] font-bold">C++, Python & LLMs</span> and deepening knowledge in <span className="text-[var(--text-main)] font-bold">Data Structures & Algorithms (DSA)</span>.
-                        </p>
-                    </div>
-                    <a
-                        href="https://github.com/shivxmhere"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex items-center gap-2 px-6 py-3 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-md font-mono text-sm hover:border-[var(--accent-1)] hover:text-[var(--accent-1)] hover:shadow-[0_0_15px_var(--accent-1)] transition-all duration-300 w-fit"
-                    >
-                        <Github size={18} /> @shivxmhere
-                        <ExternalLink size={14} className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                    </a>
+  const [stats, setStats] = useState<GithubStatsPayload | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const res = await fetch('/api/github', { signal: controller.signal });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.available) {
+            setStats(data);
+            return;
+          }
+        }
+      } catch {
+        // Fallback to direct public GitHub API in local vite dev mode
+      }
+
+      try {
+        const [uRes, rRes] = await Promise.all([
+          fetch('https://api.github.com/users/shivxmhere', { signal: controller.signal }),
+          fetch('https://api.github.com/users/shivxmhere/repos?per_page=100&sort=updated', { signal: controller.signal }),
+        ]);
+        if (!uRes.ok || !rRes.ok) {
+          setStats({ available: false });
+          return;
+        }
+        const user = await uRes.json();
+        const repos = await rRes.json();
+        const own = Array.isArray(repos) ? repos.filter((r: any) => !r.fork) : [];
+        const totalStars = own.reduce((s: number, r: any) => s + (r.stargazers_count || 0), 0);
+        const langs: Record<string, number> = {};
+        for (const r of own) {
+          if (r.language) langs[r.language] = (langs[r.language] || 0) + 1;
+        }
+        const total = Object.values(langs).reduce((a, b) => a + b, 0) || 1;
+        const topLanguages = Object.entries(langs)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([name, count]) => ({ name, count, percent: Math.round((count / total) * 100) }));
+
+        setStats({
+          available: true,
+          publicRepos: user.public_repos ?? own.length,
+          followers: user.followers ?? 0,
+          totalStars,
+          topLanguages,
+        });
+      } catch {
+        setStats({ available: false });
+      }
+    }
+    load();
+    return () => controller.abort();
+  }, []);
+
+  return (
+    <section id="github" aria-labelledby="github-heading" className="relative py-28 px-6 md:px-12 lg:px-24 bg-[var(--bg-secondary)] text-[var(--text-main)] overflow-hidden">
+      <div className="relative z-10 max-w-7xl mx-auto">
+        <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <span className="text-[var(--accent-1)] font-mono text-[13px] tracking-widest">// 08. code_activity</span>
+            <h2 id="github-heading" className="text-4xl md:text-[48px] font-bold tracking-tighter mt-2 font-[family-name:--font-display]">
+              GitHub Activity
+            </h2>
+            <p className="text-[var(--text-muted)] text-sm md:text-base mt-2 font-mono max-w-xl">
+              {'>'} Live public repository metrics for <span className="text-[var(--text-main)] font-bold">@{PROFILE.links.githubHandle}</span>.
+            </p>
+          </div>
+          <a
+            href={PROFILE.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-2 px-5 py-2.5 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-md font-mono text-xs hover:border-[var(--accent-1)] hover:text-[var(--accent-1)] transition-colors w-fit"
+          >
+            <Github size={16} /> @{PROFILE.links.githubHandle}
+            <ExternalLink size={13} />
+          </a>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-50px' }}
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 lg:grid-cols-5 gap-6"
+        >
+          <div className="lg:col-span-2 bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-xl p-6">
+            <h3 className="text-xl font-bold font-[family-name:--font-display] mb-5">Public Profile Summary</h3>
+            {stats?.available ? (
+              <div className="space-y-3 font-mono text-sm">
+                <div className="flex justify-between items-center py-2 border-b border-[var(--card-border)]">
+                  <span className="text-[var(--text-muted)]">Public Repositories</span>
+                  <span className="font-bold text-[var(--accent-1)]">{stats.publicRepos}</span>
                 </div>
+                <div className="flex justify-between items-center py-2 border-b border-[var(--card-border)]">
+                  <span className="text-[var(--text-muted)]">Total Stars (Non-Fork)</span>
+                  <span className="font-bold text-[var(--accent-1)]">{stats.totalStars}</span>
+                </div>
+                <div className="flex justify-between items-center py-2">
+                  <span className="text-[var(--text-muted)]">Followers</span>
+                  <span className="font-bold text-[var(--accent-1)]">{stats.followers}</span>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm font-mono text-[var(--text-muted)]">
+                Live GitHub API metrics are currently unavailable (rate-limited or offline). Visit{' '}
+                <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="text-[var(--accent-1)] underline">
+                  github.com/{PROFILE.links.githubHandle}
+                </a>{' '}
+                directly.
+              </p>
+            )}
+          </div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{ duration: 0.6 }}
-                    className="flex flex-col gap-6"
-                >
-                    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-
-                        {/* GitHub Stats - Matches screenshot left top box */}
-                        <div className="lg:col-span-3 bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-xl p-6 flex flex-col shadow-sm transition-shadow">
-                            <h3 className="text-2xl font-bold font-sans tracking-tight mb-4 text-[var(--text-main)]">
-                                GitHub Stats
-                            </h3>
-
-                            <div className="flex flex-col font-mono text-sm mb-6 flex-grow border-b border-[var(--card-border)] pb-4">
-                                <div className="flex justify-between items-center bg-[var(--text-main)] text-[var(--bg-primary)] px-4 py-2 rounded">
-                                    <span>Total Stars</span>
-                                    <span className="font-bold">1.2k</span>
-                                </div>
-                                <div className="flex justify-between items-center px-4 py-2 mt-1">
-                                    <span className="text-[var(--text-muted)]">Total Commits</span>
-                                    <span>150+</span>
-                                </div>
-                                <div className="flex justify-between items-center px-4 py-2">
-                                    <span className="text-[var(--text-muted)]">Total PRs</span>
-                                    <span>45</span>
-                                </div>
-                                <div className="flex justify-between items-center px-4 py-2">
-                                    <span className="text-[var(--text-muted)]">Total Issues</span>
-                                    <span>12</span>
-                                </div>
-                            </div>
-
-                            {/* Badges */}
-                            <div className="grid grid-cols-2 gap-2 text-sm font-sans pt-2">
-                                <div className="border border-[var(--card-border)] rounded p-2 flex items-center justify-center gap-2 text-[var(--text-main)]">
-                                    <Github size={16} /> GitHub Profile
-                                </div>
-                                <div className="border border-[var(--card-border)] rounded p-2 flex items-center justify-center gap-2 text-[var(--text-main)]">
-                                    <User size={16} /> Top Contributor
-                                </div>
-                                <div className="border border-[var(--card-border)] rounded p-2 flex items-center justify-center gap-2 text-[var(--text-main)]">
-                                    <GitPullRequest size={16} /> Pull Request Champion
-                                </div>
-                                <div className="border border-[var(--card-border)] rounded p-2 flex items-center justify-center gap-2 text-[var(--text-main)]">
-                                    <CheckCircle size={16} /> Issue Resolver
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Top Languages - Matches screenshot right top box */}
-                        <div className="lg:col-span-2 bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-xl p-6 flex flex-col shadow-sm transition-shadow">
-                            <h3 className="text-2xl font-bold font-sans tracking-tight mb-8 text-[var(--text-main)]">
-                                Top Languages
-                            </h3>
-
-                            <div className="grid grid-cols-4 gap-2 flex-grow items-center justify-items-center mb-8">
-                                {/* Python */}
-                                <div className="flex flex-col items-center gap-4">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" className="w-12 h-12 md:w-16 md:h-16" />
-                                    <span className="font-sans font-medium text-[var(--text-main)]">40%</span>
-                                </div>
-                                {/* HTML */}
-                                <div className="flex flex-col items-center gap-4">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" className="w-12 h-12 md:w-16 md:h-16" />
-                                    <span className="font-sans font-medium text-[var(--text-main)]">30%</span>
-                                </div>
-                                {/* CSS */}
-                                <div className="flex flex-col items-center gap-4">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" className="w-12 h-12 md:w-16 md:h-16" />
-                                    <span className="font-sans font-medium text-[var(--text-main)]">20%</span>
-                                </div>
-                                {/* JS */}
-                                <div className="flex flex-col items-center gap-4">
-                                    <div className="w-12 h-12 md:w-16 md:h-16 bg-[#F7DF1E] flex items-end justify-end p-1 font-bold text-black border border-black/10">
-                                        <span className="text-xl md:text-2xl leading-none">JS</span>
-                                    </div>
-                                    <span className="font-sans font-medium text-[var(--text-main)]">10%</span>
-                                </div>
-                            </div>
-                        </div>
+          <div className="lg:col-span-3 bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-xl p-6">
+            <h3 className="text-xl font-bold font-[family-name:--font-display] mb-5">Repository Languages</h3>
+            {stats?.available && stats.topLanguages && stats.topLanguages.length > 0 ? (
+              <div className="space-y-3">
+                {stats.topLanguages.map((lang) => (
+                  <div key={lang.name} className="space-y-1">
+                    <div className="flex justify-between text-xs font-mono">
+                      <span>{lang.name}</span>
+                      <span className="text-[var(--text-muted)]">{lang.count} repos ({lang.percent}%)</span>
                     </div>
-
-                    {/* Contribution Graph Box */}
-                    <div className="bg-[var(--bg-primary)] border border-[var(--card-border)] rounded-xl p-6 flex flex-col shadow-sm items-start overflow-x-auto">
-                        <h3 className="text-sm font-mono text-[var(--text-muted)] mb-4 flex items-center gap-2 whitespace-nowrap">
-                            // Contribution Graph
-                        </h3>
-                        {/* Working GitHub Contribution generated image */}
-                        <div className="w-full flex justify-center min-w-[700px] rounded-md p-4">
-                            <img
-                                src="https://github-readme-activity-graph.vercel.app/graph?username=shivxmhere&theme=react&bg_color=050d1a&color=00d4ff&line=7c3aed&point=FFFFFF&hide_border=true"
-                                alt="GitHub Contribution Graph"
-                                className="w-full max-w-[900px] hover:scale-[1.02] transition-transform duration-500 rounded-lg drop-shadow-[0_0_15px_rgba(var(--accent-1),0.1)]"
-                            />
-                        </div>
+                    <div className="h-2 rounded-full bg-[var(--card-bg)] overflow-hidden">
+                      <div className="h-full bg-[var(--accent-1)] rounded-full" style={{ width: `${lang.percent}%` }} />
                     </div>
-                </motion.div>
-            </div>
-        </section>
-    );
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sm font-mono text-[var(--text-muted)]">
+                Language breakdown loads dynamically from public repositories.
+              </p>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
 }
